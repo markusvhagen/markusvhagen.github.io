@@ -1,0 +1,1192 @@
+{
+  "approvedAt": "2026-11-21",
+  "sourceVersion": 42,
+  "rule": "Når PB mangler for en øvelse, og utøveren har et dokumentert tomt CSV-felt for øvelsen, får første fullførte registrerte resultat PB. Senere resultater må tangere eller forbedre tidligere bestetid. Bekreftede referanser og uavklarte felt har forrang.",
+  "summary": {
+    "csvSubmissions": 44,
+    "emptyFields": 182,
+    "emptyByColumn": {
+      "800m personlig rekord": 40,
+      "1500m personlig rekord": 39,
+      "Maraton personlig rekord": 22,
+      "Andre personlige rekorder": 39,
+      "3000m/3K gate personlig rekord": 22,
+      "Halvmaraton personlig rekord": 6,
+      "5000m/5K gate personlig rekord": 11,
+      "10000m/10K gate personlig rekord": 3
+    },
+    "explicitNoTimeFields": [
+      {
+        "athleteId": "michael-brian-watts",
+        "column": "1500m personlig rekord",
+        "rawValue": "Har ikke tid"
+      }
+    ]
+  },
+  "submissions": [
+    {
+      "athleteId": "anders-aamodt-resell",
+      "name": "Anders Aamodt Resell",
+      "sourceRow": 26,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "grete-helgesen",
+      "name": "Grete Helgesen",
+      "sourceRow": 28,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "ingvild-saksvik-lehouillier",
+      "name": "Ingvild Saksvik Lehouillier",
+      "sourceRow": 30,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "jorgen-skevik",
+      "name": "Jørgen Skevik",
+      "sourceRow": 33,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "markus-valas-hagen",
+      "name": "Markus Valås Hagen",
+      "sourceRow": 1,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "signe-by-eide",
+      "name": "Signe By Eide",
+      "sourceRow": 42,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "trond-sliper",
+      "name": "Trond Sliper",
+      "sourceRow": 44,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "vibeke-jensen",
+      "name": "Vibeke Jensen",
+      "sourceRow": 34,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "sofie-soraunet-wangberg",
+      "name": "Sofie Søraunet Wangberg",
+      "sourceRow": 22,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "beate-glorstad-laukholm",
+      "name": "Beate Glørstad Laukholm",
+      "sourceRow": 40,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "kristin-ronning",
+      "name": "Kristin Rønning",
+      "sourceRow": 29,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "vemund-gurholt",
+      "name": "Vemund Gurholt",
+      "sourceRow": 5,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "vegard-hoiseth",
+      "name": "Vegard Høiseth",
+      "sourceRow": 17,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "jonatan-olander",
+      "name": "Jonatan Olander",
+      "sourceRow": 41,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "oivind-estensen",
+      "name": "Øivind Estensen",
+      "sourceRow": 31,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "stian-granheim-skaland",
+      "name": "Stian Granheim Skåland",
+      "sourceRow": 24,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "tor-magne-volden",
+      "name": "Tor Magne Volden",
+      "sourceRow": 18,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "mads-holmefjord-lund",
+      "name": "Mads Holmefjord Lund",
+      "sourceRow": 2,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "ane-korsvold",
+      "name": "Ane Korsvold",
+      "sourceRow": 20,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "luca-bessems",
+      "name": "Luca Bessems",
+      "sourceRow": 7,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "magnus-cato-andersen",
+      "name": "Magnus Cato Andersen",
+      "sourceRow": 14,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "rune-lysgard-fagerheim",
+      "name": "Rune Lysgård Fagerheim",
+      "sourceRow": 32,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "iris-roe-kalafati",
+      "name": "Iris Røe Kalafati",
+      "sourceRow": 13,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "oyvind-ytterhus-utengen",
+      "name": "Øyvind Ytterhus Utengen",
+      "sourceRow": 10,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "kristian-lian",
+      "name": "Kristian Lian",
+      "sourceRow": 4,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "stine-helena-bang-svendsen",
+      "name": "Stine Helena Bang Svendsen",
+      "sourceRow": 38,
+      "asOf": "2026-11-19",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "10000m/10K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "hanna-eid",
+      "name": "Hanna Eid",
+      "sourceRow": 15,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "10000m/10K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "henrik-nordahl",
+      "name": "Henrik Nordahl",
+      "sourceRow": 36,
+      "asOf": "2026-11-19",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "kjell-marius-vollan",
+      "name": "Kjell-Marius Vollan",
+      "sourceRow": 25,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "simen-haugland",
+      "name": "Simen Haugland",
+      "sourceRow": 3,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "bjarne-austad",
+      "name": "Bjarne Austad",
+      "sourceRow": 37,
+      "asOf": "2026-11-19",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "kristian-selbekk-liaklev",
+      "name": "Kristian Selbekk Liaklev",
+      "sourceRow": 19,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "michael-brian-watts",
+      "name": "Michael Brian Watts",
+      "sourceRow": 6,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "rannei-saether",
+      "name": "Rannei Sæther",
+      "sourceRow": 9,
+      "asOf": "2026-11-18",
+      "emptyFields": []
+    },
+    {
+      "athleteId": "morten-schei",
+      "name": "Morten Schei",
+      "sourceRow": 11,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "anita-kvam",
+      "name": "Anita Kvam",
+      "sourceRow": 12,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "thomas-kjetland",
+      "name": "Thomas Kjetland",
+      "sourceRow": 8,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "magnus-langseth",
+      "name": "Magnus Langseth",
+      "sourceRow": 16,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "marita-ramfjord-saetran",
+      "name": "Marita Ramfjord Sætran",
+      "sourceRow": 21,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "kevin-gray",
+      "name": "Kevin Gray",
+      "sourceRow": 23,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "martin-uglem",
+      "name": "Martin Uglem",
+      "sourceRow": 27,
+      "asOf": "2026-11-18",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "erika-skaslien",
+      "name": "Erika Skaslien",
+      "sourceRow": 35,
+      "asOf": "2026-11-19",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "stale-kvam",
+      "name": "Ståle Kvam",
+      "sourceRow": 39,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "10000m/10K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    },
+    {
+      "athleteId": "vidar-bjornas",
+      "name": "Vidar Bjørnås",
+      "sourceRow": 43,
+      "asOf": "2026-11-20",
+      "emptyFields": [
+        {
+          "column": "800m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "1500m personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "3000m/3K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "5000m/5K gate personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Halvmaraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Maraton personlig rekord",
+          "rawValue": ""
+        },
+        {
+          "column": "Andre personlige rekorder",
+          "rawValue": ""
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "testsPassed": 49,
+    "testsFailed": 0,
+    "personalBestDelta": {
+      "beforeCount": 54,
+      "afterCount": 57,
+      "added": [
+        {
+          "raceId": "nidaros-vinterkarusell-2026-11-21",
+          "raceName": "Nidaros Vinterkarusell – løp 1",
+          "date": "2026-11-21",
+          "type": "track",
+          "athleteId": "ane-korsvold",
+          "name": "Ane Korsvold",
+          "distance": "3 000 m",
+          "time": "11:18.9",
+          "comparisonTime": "11:18.9",
+          "baseline": null,
+          "basis": "csv-empty-personal-best",
+          "reason": "csv-empty-personal-best",
+          "csvEmptyField": {
+            "sourceFile": "Bratsberg Friidrett - Dine PBs.csv",
+            "sourceRow": 20,
+            "sourceColumn": "3000m/3K gate personlig rekord",
+            "asOf": "2026-11-18",
+            "rawValue": "",
+            "declaration": "blank",
+            "sourceLibraryFileId": "libfile_fde3_f-7fcdec51f9208191a969d675df0ee5e0_6216c7925b388191ae76510d1395fadc"
+          }
+        },
+        {
+          "raceId": "tronderenergi-mila-2026",
+          "raceName": "Trønderenergi-mila",
+          "date": "2026-08-12",
+          "type": "road",
+          "athleteId": "stine-helena-bang-svendsen",
+          "name": "Stine Helena Bang Svendsen",
+          "distance": "10 km",
+          "time": "42:19.6",
+          "comparisonTime": "42:19",
+          "baseline": null,
+          "basis": "csv-empty-personal-best",
+          "reason": "csv-empty-personal-best",
+          "csvEmptyField": {
+            "sourceFile": "Bratsberg Friidrett - Dine PBs.csv",
+            "sourceRow": 38,
+            "sourceColumn": "10000m/10K gate personlig rekord",
+            "asOf": "2026-11-19",
+            "rawValue": "",
+            "declaration": "blank",
+            "sourceLibraryFileId": "libfile_fde3_f-7fcdec51f9208191a969d675df0ee5e0_6216c7925b388191ae76510d1395fadc"
+          }
+        },
+        {
+          "raceId": "tordenskioldlopet-2026",
+          "raceName": "Tordenskioldløpet",
+          "date": "2026-05-05",
+          "type": "road",
+          "athleteId": "stine-helena-bang-svendsen",
+          "name": "Stine Helena Bang Svendsen",
+          "distance": "10 km",
+          "time": "44:45",
+          "comparisonTime": "44:45",
+          "baseline": null,
+          "basis": "csv-empty-personal-best",
+          "reason": "csv-empty-personal-best",
+          "csvEmptyField": {
+            "sourceFile": "Bratsberg Friidrett - Dine PBs.csv",
+            "sourceRow": 38,
+            "sourceColumn": "10000m/10K gate personlig rekord",
+            "asOf": "2026-11-19",
+            "rawValue": "",
+            "declaration": "blank",
+            "sourceLibraryFileId": "libfile_fde3_f-7fcdec51f9208191a969d675df0ee5e0_6216c7925b388191ae76510d1395fadc"
+          }
+        }
+      ],
+      "removed": [],
+      "afterPersonalBestIssues": []
+    },
+    "existingReferencesPreserved": true,
+    "rawCsvPreserved": true,
+    "rawRaceFilesPreserved": true,
+    "upcomingPreserved": true
+  }
+}

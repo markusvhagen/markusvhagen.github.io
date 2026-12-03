@@ -13,7 +13,7 @@ Alle tre EQ-etapper og begge kjønn er kontrollert: ingen Bratsberg-fullførte p
 | Anna Neergaard Rathe | 12:41.4 | 11 | K45-49 | 2 |
 | Vibeke Stenhaug | 14:26.7 | 15 | K50-54 | 2 |
 
-Tidsgrunnlaget er puljens felles start. Brutto- og nettotid er identiske i kilden. Ingen av de seks har en gyldig PB-referanse for 3000 m bane i registeret, så importen gir ingen PB-merker. Etter brukerens avklaring 21.11.2026 har innendørs og utendørs felles bane-PB; gate holdes adskilt.
+Tidsgrunnlaget er puljens felles start. Brutto- og nettotid er identiske i kilden. Ingen av de seks har en eksplisitt PB-tid for 3000 m bane i registeret. Etter brukerens senere unntak for tomme CSV-felt får Ane Korsvold PB på 11:18.9; de øvrige fem har ikke et tilsvarende godkjent grunnlag. Etter brukerens avklaring 21.11.2026 har innendørs og utendørs felles bane-PB; gate holdes adskilt.
 
 To nye profiler er opprettet: Frode Viberg Jermstad og Emilian Westerberg Flostrand. Registeret har nå 179 utøver-ID-er. Anna Neergaard Rathes manglende fødselsår er supplert fra EQ. Andre eksisterende fødselsopplysninger er bevart.
 

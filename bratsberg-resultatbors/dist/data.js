@@ -24,8 +24,12 @@ export function badges(result,raceType) {
   }
   const history = result.performanceHistory;
   if (!history?.isPersonalBest) return recordBadge;
-  const title = history.isManualPersonalBest ? 'Tiden matcher registrert PB-referanse'
-    : 'Tiden er bedre enn registrert PB-referanse';
+  const title = history.basis === 'csv-empty-personal-best'
+    ? (history.previousBestSeconds === null ? 'Første registrerte tid i øvelsen; tidligere PB er ikke oppgitt'
+      : history.comparisonSeconds === history.previousBestSeconds ? 'Tangering av beste registrerte tid; tidligere PB er ikke oppgitt'
+      : 'Forbedring av beste registrerte tid; tidligere PB er ikke oppgitt')
+    : history.isManualPersonalBest ? 'Tiden matcher registrert PB-referanse'
+      : 'Tiden er bedre enn registrert PB-referanse';
   return recordBadge + `<span class="badge pb" title="${esc(title)}">PB</span>`;
 }
 export const dateTile = s => {const d=dateParts(s);return `<span class="date-tile"><strong>${d.day}</strong><span>${esc(d.month)}</span></span>`;};

@@ -1,0 +1,223 @@
+{
+  "before": {
+    "athletes": 179,
+    "references": 258,
+    "manualSubmissions": 44,
+    "waReferences": 71,
+    "races": 26,
+    "rawResultRows": 404,
+    "finishedRows": 387,
+    "pbBadges": 57,
+    "issues": []
+  },
+  "after": {
+    "athletes": 181,
+    "references": 315,
+    "manualSubmissions": 60,
+    "waReferences": 71,
+    "races": 26,
+    "rawResultRows": 404,
+    "finishedRows": 387,
+    "pbBadges": 63,
+    "issues": []
+  },
+  "addedIds": [
+    "arne-inge-hangerhagen",
+    "mette-eid-lovas"
+  ],
+  "changedOldAthletes": [
+    {
+      "id": "ingrid-lunde-steen",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "thea-elise-andersen",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "nikolai-aarre-maehlum",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "aslak-broderstad-ahvensalmi",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "vibeke-stenhaug",
+      "fields": [
+        "personalBests",
+        "otherPersonalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "anna-neergaard-rathe",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "vegard-mahle-aas",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "kari-hanne-gjeilo",
+      "fields": [
+        "personalBests",
+        "otherPersonalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "bjarne-austad",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "knut-odegaard",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "oystein-haugen",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "rolf-solheimdal-johansen",
+      "fields": [
+        "personalBests",
+        "otherPersonalBests",
+        "manualPbSubmissions"
+      ]
+    },
+    {
+      "id": "johan-henrik-lundbo",
+      "fields": [
+        "personalBests",
+        "manualPbSubmissions"
+      ]
+    }
+  ],
+  "lostReferences": [],
+  "lostSubmissions": [],
+  "lostWaMetadata": [],
+  "changedProtectedFiles": [],
+  "addedBadges": [
+    {
+      "key": "nidaros-vinterkarusell-2026-11-21|vibeke-stenhaug|3 000 m|14:26.7|5",
+      "raceId": "nidaros-vinterkarusell-2026-11-21",
+      "race": "Nidaros Vinterkarusell – løp 1",
+      "date": "2026-11-21",
+      "athleteId": "vibeke-stenhaug",
+      "name": "Vibeke Stenhaug",
+      "distance": "3 000 m",
+      "time": "14:26.7",
+      "isPersonalBest": true,
+      "basis": "csv-empty-personal-best",
+      "baseline": null,
+      "previousBest": null
+    },
+    {
+      "key": "trondheim-maraton-2026|thea-elise-andersen|10 km|52:05|16",
+      "raceId": "trondheim-maraton-2026",
+      "race": "Trondheim Maraton",
+      "date": "2026-09-06",
+      "athleteId": "thea-elise-andersen",
+      "name": "Thea Elise Andersen",
+      "distance": "10 km",
+      "time": "52:05",
+      "isPersonalBest": true,
+      "basis": "manual-and-recorded-history",
+      "baseline": "52:50",
+      "previousBest": null
+    },
+    {
+      "key": "tronderenergi-mila-2026|vibeke-stenhaug|5 km|21:54.6|36",
+      "raceId": "tronderenergi-mila-2026",
+      "race": "Trønderenergi-mila",
+      "date": "2026-08-12",
+      "athleteId": "vibeke-stenhaug",
+      "name": "Vibeke Stenhaug",
+      "distance": "5 km",
+      "time": "21:54.6",
+      "isPersonalBest": true,
+      "basis": "manual-and-recorded-history",
+      "baseline": "21:54",
+      "previousBest": null
+    },
+    {
+      "key": "nidaros-lopefest-2026|rolf-solheimdal-johansen|10 km|36:48.0|7",
+      "raceId": "nidaros-lopefest-2026",
+      "race": "Nidaros Løpefest",
+      "date": "2026-05-23",
+      "athleteId": "rolf-solheimdal-johansen",
+      "name": "Rolf Solheimdal Johansen",
+      "distance": "10 km",
+      "time": "36:48.0",
+      "isPersonalBest": true,
+      "basis": "manual-and-recorded-history",
+      "baseline": "36:48",
+      "previousBest": null
+    },
+    {
+      "key": "nidaros-lopefest-2026|vegard-mahle-aas|10 km|39:46.3|14",
+      "raceId": "nidaros-lopefest-2026",
+      "race": "Nidaros Løpefest",
+      "date": "2026-05-23",
+      "athleteId": "vegard-mahle-aas",
+      "name": "Vegard Mahle Aas",
+      "distance": "10 km",
+      "time": "39:46.3",
+      "isPersonalBest": true,
+      "basis": "manual-and-recorded-history",
+      "baseline": "39:46",
+      "previousBest": null
+    },
+    {
+      "key": "barcelona-halvmaraton-2026|thea-elise-andersen|Halvmaraton|1:50:00|3",
+      "raceId": "barcelona-halvmaraton-2026",
+      "race": "Barcelona halvmaraton",
+      "date": "2026-02-15",
+      "athleteId": "thea-elise-andersen",
+      "name": "Thea Elise Andersen",
+      "distance": "Halvmaraton",
+      "time": "1:50:00",
+      "isPersonalBest": true,
+      "basis": "manual-and-recorded-history",
+      "baseline": "1:50:00",
+      "previousBest": null
+    }
+  ],
+  "removedBadges": [],
+  "verification": {
+    "testsPassed": 59,
+    "newRegressionTests": 10,
+    "all128NewRawCellsPreserved": true,
+    "standaloneEmbeddedRegistryMatches": true,
+    "standaloneOtherDataUnchanged": true,
+    "importIdempotent": true
+  }
+}

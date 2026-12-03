@@ -1,3 +1,5 @@
+> Senere samme dag godkjente brukeren et unntak for tomme PB-felt i innsendt CSV. Tidene i denne rapporten gjelder fortsatt; se [gjeldende PB-regler](personal-bests.md) for unntaket.
+
 # Brukerbekreftede PB-avklaringer – 21. november 2026
 
 Alle 41 gjenstående CSV-punkter er avklart etter brukerens svar på avvikslisten. Dette erstatter de uavklarte punktene og presisjonsreglene i de tidligere CSV-rapportene.

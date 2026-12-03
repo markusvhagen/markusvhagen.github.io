@@ -118,12 +118,14 @@ for rownum,row in enumerate(rows,1):
     as_of=row[headers[0]].split()[0].replace('/','-')
     submission={'sourceFile':SOURCE_FILE,'sourceLibraryFileId':SOURCE_ID,'sourceVersion':'0',
                 'sourceRow':rownum,'submittedAtRaw':row[headers[0]],'asOf':as_of,
-                'importedAt':IMPORTED_AT,'submittedName':row[headers[1]],'fields':[]}
+                'importedAt':IMPORTED_AT,'submittedName':row[headers[1]],'fields':[],'emptyFields':[]}
     person={'sourceRow':rownum,'name':name,'athleteId':athlete['id'],'match':match_kind,
             'matchEvidence':match_evidence.get(athlete['id']),'fields':submission['fields']}
     for col in range(2,10):
         raw=row[headers[col]]
-        if not raw.strip():continue
+        if not raw.strip():
+            submission['emptyFields'].append({'column':headers[col],'rawValue':raw})
+            continue
         value=raw.strip()
         field={'column':headers[col],'rawValue':raw,'performances':[]}
         ps=field['performances']

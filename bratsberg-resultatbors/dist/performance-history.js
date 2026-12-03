@@ -68,6 +68,58 @@ function performanceKey(race,result){
   return {key:JSON.stringify([athleteId,category,discipline])};
 }
 
+const csvPersonalBestColumns={
+  track:{'800m':'800m personlig rekord','1500m':'1500m personlig rekord',
+    '3000m':'3000m/3K gate personlig rekord','5000m':'5000m/5K gate personlig rekord','10000m':'10000m/10K gate personlig rekord'},
+  road:{'3km':'3000m/3K gate personlig rekord','5km':'5000m/5K gate personlig rekord','10km':'10000m/10K gate personlig rekord',
+    half:'Halvmaraton personlig rekord',marathon:'Maraton personlig rekord'}
+};
+
+/** A missing field is not a blank answer. Only explicit CSV empties or an
+ * explicit no-time declaration authorize the user's history-based exception.
+ * The latest relevant submission controls each column; within one submission
+ * a filled answer wins over contradictory empty-field metadata.
+ */
+function collectEmptyCsvFields(registryData){
+  const athletes=Array.isArray(registryData)?registryData:registryData?.athletes;
+  const byAthlete=new Map();
+  if(!Array.isArray(athletes))return byAthlete;
+  for(const athlete of athletes){
+    if(typeof athlete?.id!=='string'||!athlete.id.trim()||!Array.isArray(athlete.manualPbSubmissions))continue;
+    const columns=new Map();
+    const submissions=athlete.manualPbSubmissions.filter(submission=>submission&&
+      typeof submission.sourceFile==='string'&&submission.sourceFile.trim()&&
+      Number.isInteger(submission.sourceRow)&&submission.sourceRow>=1&&historyDate(submission.asOf));
+    submissions.sort((a,b)=>a.asOf.localeCompare(b.asOf));
+    for(const submission of submissions){
+      const answers=new Map();
+      for(const field of Array.isArray(submission.emptyFields)?submission.emptyFields:[]){
+        if(typeof field?.column==='string'&&typeof field.rawValue==='string'&&!field.rawValue.trim()){
+          answers.set(field.column,{rawValue:field.rawValue,declaration:'blank'});
+        }
+      }
+      for(const field of Array.isArray(submission.fields)?submission.fields:[]){
+        if(typeof field?.column!=='string')continue;
+        const noTime=field.status==='no-time-provided'&&Array.isArray(field.performances)&&field.performances.length===0;
+        answers.set(field.column,noTime?{rawValue:field.rawValue,declaration:'no-time-provided'}:null);
+      }
+      for(const [column,answer] of answers){
+        columns.set(column,answer?{sourceFile:submission.sourceFile,sourceRow:submission.sourceRow,
+          sourceColumn:column,asOf:submission.asOf,...answer,
+          ...(typeof submission.sourceLibraryFileId==='string'?{sourceLibraryFileId:submission.sourceLibraryFileId}:{})}:null);
+      }
+    }
+    byAthlete.set(athlete.id.trim(),columns);
+  }
+  return byAthlete;
+}
+
+function emptyCsvFieldForKey(key,byAthlete){
+  const [athleteId,category,discipline]=JSON.parse(key);
+  const column=csvPersonalBestColumns[category]?.[discipline]??'Andre personlige rekorder';
+  return byAthlete.get(athleteId)?.get(column)??null;
+}
+
 /** Unresolved manual submissions may disable WA for an event, never establish PB. */
 function collectReviewBlockKeys(athletes){
   const keys=new Set(),issues=[];
@@ -139,8 +191,10 @@ export function collectManualPersonalBests(registryData){
 
 /**
  * Recalculate from the archive and registered PB references without changing sources.
- * A PB requires an equal or faster time than the fastest applicable reference for
- * this athlete and discipline. Archive results alone can never establish a PB.
+ * A PB requires an equal or faster time than the fastest applicable reference.
+ * If none exists, an explicitly empty submitted CSV field allows the first
+ * recorded result and subsequent equal/faster results to qualify instead.
+ * Missing submissions or missing field metadata never enable this exception.
  * Manual references without a provider take precedence over World Athletics
  * references for the same event. Superseded WA entries do not affect history.
  * Indoor and outdoor track share a category, separately from road.
@@ -159,6 +213,7 @@ export function derivePerformanceHistory(races,registryData=null){
   if(!Array.isArray(races))return [];
   const groups=new Map();
   const collected=collectManualPersonalBests(registryData),references=collected.entries;
+  const emptyCsvFields=collectEmptyCsvFields(registryData);
   const reviewBlockKeys=new Set(collected.reviewBlockKeys);
   const manualKeys=new Set(references.filter(entry=>!entry.manual.sourceProvider).map(entry=>entry.key));
   for(const entry of references){
@@ -169,7 +224,7 @@ export function derivePerformanceHistory(races,registryData=null){
   const output=races.map(race=>({...race,results:(race.results||[]).map(source=>{
     const {pb,previousBest,performanceHistory,...result}=source;
     result.time=performanceTime(result,race);
-    const history={eligible:false,basis:'recorded-history',comparisonTime:null,comparisonSeconds:null,hasManualBaseline:false,manualBaseline:null,manualBaselineSeconds:null,previousBest:null,previousBestSeconds:null,previousRaceIds:[],previousPersonalBests:[],isPersonalBest:false,isManualPersonalBest:false,confirmedPersonalBests:[],isBestRecorded:false,bestRecorded:null,improvementSeconds:null,reason:null};
+    const history={eligible:false,basis:'recorded-history',comparisonTime:null,comparisonSeconds:null,hasManualBaseline:false,manualBaseline:null,manualBaselineSeconds:null,csvEmptyField:null,previousBest:null,previousBestSeconds:null,previousRaceIds:[],previousPersonalBests:[],isPersonalBest:false,isManualPersonalBest:false,confirmedPersonalBests:[],isBestRecorded:false,bestRecorded:null,improvementSeconds:null,reason:null};
     result.performanceHistory=history;
     const date=performanceDate(race,result),comparison=performanceKey(race,result);
     if(!isFinishedResult(result))history.reason='not-finished';
@@ -184,11 +239,12 @@ export function derivePerformanceHistory(races,registryData=null){
     }
     return result;
   })}));
-  for(const entries of groups.values()){
+  for(const [key,entries] of groups){
     entries.sort((a,b)=>a.date.localeCompare(b.date));
     const absoluteBest=entries.reduce((best,entry)=>entry.seconds<best.seconds?entry:best);
     const manualEntries=entries.filter(entry=>entry.manual);
     const manualBest=manualEntries.reduce((best,entry)=>best===null||entry.seconds<best.seconds?entry:best,null);
+    const csvEmptyField=manualBest===null&&!reviewBlockKeys.has(key)?emptyCsvFieldForKey(key,emptyCsvFields):null;
     let priorBest=null,priorEntries=[];
     for(let start=0;start<entries.length;){
       let end=start+1;
@@ -198,9 +254,10 @@ export function derivePerformanceHistory(races,registryData=null){
         if(!entry.result)continue; // A manual baseline is never a race result.
         const history=entry.result.performanceHistory;
         history.hasManualBaseline=manualBest!==null;
-        history.basis=manualBest?'manual-and-recorded-history':'recorded-history';
+        history.basis=manualBest?'manual-and-recorded-history':csvEmptyField?'csv-empty-personal-best':'recorded-history';
         history.manualBaseline=manualBest?.time??null;
         history.manualBaselineSeconds=manualBest?.seconds??null;
+        history.csvEmptyField=csvEmptyField?{...csvEmptyField}:null;
         history.previousBest=priorBest?.time??null;
         history.previousBestSeconds=priorBest?.seconds??null;
         history.previousRaceIds=[...new Set(priorEntries.map(previous=>previous.raceId).filter(Boolean))];
@@ -208,13 +265,13 @@ export function derivePerformanceHistory(races,registryData=null){
         const improved=priorBest!==null&&entry.seconds<priorBest.seconds;
         const meetsManualBaseline=manualBest!==null&&entry.seconds<=manualBest.seconds;
         const meetsPreviousBest=priorBest===null||entry.seconds<=priorBest.seconds;
-        history.isPersonalBest=meetsManualBaseline&&meetsPreviousBest;
-        history.isManualPersonalBest=history.isPersonalBest&&entry.seconds===manualBest.seconds;
+        history.isPersonalBest=(meetsManualBaseline||csvEmptyField!==null)&&meetsPreviousBest;
+        history.isManualPersonalBest=history.isPersonalBest&&manualBest!==null&&entry.seconds===manualBest.seconds;
         history.confirmedPersonalBests=history.isManualPersonalBest?manualEntries.filter(candidate=>candidate.seconds===entry.seconds).map(candidate=>({...candidate.manual})):[];
         history.isBestRecorded=entry.seconds===absoluteBest.seconds;
         history.bestRecorded=absoluteBest.time;
         history.improvementSeconds=improved?Math.round((priorBest.seconds-entry.seconds)*1000)/1000:null;
-        history.reason=manualBest===null?'no-manual-baseline':!meetsManualBaseline?'slower-than-manual-personal-best':!meetsPreviousBest?'slower-than-previous-best':history.isManualPersonalBest?'matches-manual-personal-best':'improvement-on-manual-personal-best';
+        history.reason=manualBest===null?(csvEmptyField?(meetsPreviousBest?'csv-empty-personal-best':'slower-than-previous-best'):'no-manual-baseline'):!meetsManualBaseline?'slower-than-manual-personal-best':!meetsPreviousBest?'slower-than-previous-best':history.isManualPersonalBest?'matches-manual-personal-best':'improvement-on-manual-personal-best';
       }
       for(const entry of sameDay){
         if(priorBest===null||entry.seconds<priorBest.seconds){priorBest=entry;priorEntries=[entry];}

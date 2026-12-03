@@ -1,6 +1,18 @@
 # PB-markering
 
-PB vises bare når utøveren har en gyldig, bekreftet `personalBests`-referanse i samme øvelse og underlag, og løpstiden er lik eller bedre enn denne. Manuelle referanser uten `sourceProvider` har forrang over WA i samme PB-klasse. Blant gjeldende referanser brukes den raskeste. Et raskere tidligere registrert resultat hindrer at en senere svakere tid får PB. Registrerte resultater alene oppretter aldri en PB-referanse.
+PB vises når løpstiden er lik eller bedre enn en gyldig, bekreftet `personalBests`-referanse i samme øvelse og underlag. Et uttrykkelig brukergodkjent unntak gjelder når utøveren har levert CSV-svar med et dokumentert tomt PB-felt for øvelsen; se nedenfor. Manuelle referanser uten `sourceProvider` har forrang over WA i samme PB-klasse. Blant gjeldende referanser brukes den raskeste. Et raskere tidligere registrert resultat hindrer at en senere svakere tid får PB. Registrerte resultater alene gir ikke PB uten en slik referanse eller dokumentert tomt CSV-felt. Ingen beregnede resultattider skrives automatisk inn som manuelt bekreftede referanser.
+
+## Tomt PB-felt i innsendt CSV
+
+Brukeren har godkjent følgende unntak 21.11.2026: Når ingen anvendelig PB-referanse finnes, og utøveren har latt det aktuelle PB-feltet stå tomt i en innsendt CSV, får første fullførte registrerte resultat PB. Senere resultater må tangere eller forbedre tidligere bestetid i samme PB-klasse. Regelen beregnes kronologisk i hele arkivet, uten en ny datoavgrensning. Bekreftede manuelle/WA-referanser og aktive avklaringssperrer har fortsatt forrang.
+
+Tomme felter bevares eksplisitt i `manualPbSubmissions[].emptyFields` med kolonnenavn og original `rawValue`. Fravær av et felt i metadata er ikke i seg selv bevis på et tomt felt. Den opprinnelige CSV-en har 182 tomme PB-felt i 44 svar. Michaels eksplisitte «Har ikke tid» på 1500 m, med `status:"no-time-provided"`, behandles også som manglende oppgitt PB. Ugyldige eller uavklarte svar gir ikke dette unntaket.
+
+800 m og 1500 m gjelder bane. Tomme kombinerte 3000/3K-, 5000/5K- og 10000/10K-felt gjelder begge respektive PB-klasser, fortsatt med adskilt historikk. Halvmaraton og maraton gjelder gate. Et utfylt kombinert felt som er avklart til gate, regnes ikke som tomt for bane. «Andre personlige rekorder» kan bare gi unntak for støttede øvelser som ikke har en egen dedikert kolonne; terreng krever fortsatt løype-ID. Ved flere innsendte svar brukes det siste relevante svaret for kolonnen.
+
+Disse PB-merkene har `performanceHistory.basis:"csv-empty-personal-best"` og kildespor i `csvEmptyField`. `hasManualBaseline` er fortsatt false. Verken en oppdiktet tidligere tid eller en ny manuelt bekreftet PB opprettes i utøverregisteret. Verktøytipset forklarer om merket gjelder første registrerte tid, tangering eller forbedring.
+
+Ane Korsvolds 3000-meterfelt var tomt. Hennes 11:18.9 i Nidaros Vinterkarusell løp 1 den 21.11.2026 får derfor PB etter denne regelen. Hennes oppgitte gate-PB-er 39:27 og 1:27:27 beholdes. Se [endringsrapporten](csv-empty-pb-fields-2026-11-21.md) for de tre nye PB-merkene og kontrollene.
 
 ## Øvelser og underlag
 
@@ -39,3 +51,11 @@ Kjør kontrollene med:
 ```sh
 node --test tests/*.test.mjs
 ```
+
+## Oppdaterte CSV-svar 3. desember 2026
+
+Den nye CSV-en viderefører de opprinnelige 44 svarene og legger til 16 innsendinger fra 15 utøvere. Importen legger til 57 tidsreferanser, dedupliserer Johans 7 gjentatte tider og bevarer 5 ultra-/triatlonprestasjoner separat. Registeret har nå 181 utøvere og 315 referanseoppføringer. Se [import- og avviksrapporten](manual-pb-update-2026-12-03.md).
+
+Bjarne Austads nye svar er en delvis oppdatering av 3000 m. De øvrige blanke feltene registreres i `omittedFields`, ikke `emptyFields`; tidligere svar for disse kolonnene gjelder fortsatt. Nye fulle svar bevarer alle tomme felt. Utfylte bane-/terrengfelter i en kombinert kolonne gir ikke automatisk tomfeltunntak for gate.
+
+Nikolais 5000/10000 m, Arnes 10000 m og Theas 5000 m er identifisert som bane. Theas 24:57.71 beholder hundredelene. Fire av de nye tidsreferansene er terreng med eksplisitt løype-ID: `oppdal-fjellmaraton`, `fjellseterlopet` og `forbordsfjellet-opp`. `otherPersonalBests` er et separat kilderegister for ultra-/triatlonprestasjoner og inngår ikke i beregningen av ordinære løps-PB-er.

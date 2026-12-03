@@ -369,7 +369,7 @@ test('standalone page embeds the same PB logic and badge rendering as the hosted
   assert.equal(html.includes('Forbedring mot tidligere løp og manuelt registrerte perser'),false);
 });
 
-test('every PB in the real data has a valid registered threshold; no references means zero PBs',async()=>{
+test('every PB has a valid reference or an explicit empty CSV field; neither means zero PBs',async()=>{
   const read=async path=>JSON.parse(await readFile(new URL('../dist/'+path,import.meta.url),'utf8'));
   const index=await read('data/index.json');
   const races=await Promise.all(index.races.map(read));
@@ -382,10 +382,26 @@ test('every PB in the real data has a valid registered threshold; no references 
   const manualKeys=new Set(collected.entries.filter(entry=>!entry.manual.sourceProvider).map(entry=>entry.key));
   const applicable=collected.entries.filter(entry=>entry.manual.sourceProvider!=='world-athletics'||(!collected.reviewBlockKeys.includes(entry.key)&&!manualKeys.has(entry.key)));
   for(const {race,row} of pbs){
-    assert.equal(row.performanceHistory.hasManualBaseline,true);
-    assert.ok(row.performanceHistory.manualBaselineSeconds>0);
     const seconds=parsePerformanceTime(row.time),comparisonSeconds=race.type==='track'?seconds:Math.floor(seconds);
     assert.equal(row.performanceHistory.comparisonSeconds,comparisonSeconds);
+    if(row.performanceHistory.csvEmptyField){
+      assert.equal(row.performanceHistory.basis,'csv-empty-personal-best');
+      assert.equal(row.performanceHistory.hasManualBaseline,false);
+      assert.equal(row.performanceHistory.manualBaseline,null);
+      assert.equal(row.performanceHistory.isManualPersonalBest,false);
+      assert.equal(applicable.some(entry=>entry.key===row.performanceHistory.comparisonKey),false);
+      assert.equal(collected.reviewBlockKeys.includes(row.performanceHistory.comparisonKey),false);
+      const source=row.performanceHistory.csvEmptyField;
+      const athlete=athletes.athletes.find(athlete=>athlete.id===row.athleteId);
+      const submission=athlete.manualPbSubmissions.find(submission=>submission.sourceFile===source.sourceFile&&submission.sourceRow===source.sourceRow);
+      assert.ok(submission);
+      assert.ok(submission.emptyFields?.some(field=>field.column===source.sourceColumn&&!field.rawValue.trim())||
+        submission.fields?.some(field=>field.column===source.sourceColumn&&field.status==='no-time-provided'&&field.performances.length===0));
+      assert.ok(row.performanceHistory.previousBestSeconds===null||comparisonSeconds<=row.performanceHistory.previousBestSeconds);
+      continue;
+    }
+    assert.equal(row.performanceHistory.hasManualBaseline,true);
+    assert.ok(row.performanceHistory.manualBaselineSeconds>0);
     assert.ok(comparisonSeconds<=row.performanceHistory.manualBaselineSeconds);
     const reference=applicable.find(entry=>entry.key===row.performanceHistory.comparisonKey&&entry.seconds===row.performanceHistory.manualBaselineSeconds);
     assert.ok(reference);
@@ -395,7 +411,7 @@ test('every PB in the real data has a valid registered threshold; no references 
     }
   }
   const withoutManual=structuredClone(athletes);
-  for(const athlete of withoutManual.athletes)athlete.personalBests=[];
+  for(const athlete of withoutManual.athletes){athlete.personalBests=[];delete athlete.manualPbSubmissions;}
   assert.equal(prepareResultsData({races,athletes:withoutManual,records}).races.flatMap(r=>r.results).filter(r=>r.performanceHistory.isPersonalBest).length,0);
 });
 
