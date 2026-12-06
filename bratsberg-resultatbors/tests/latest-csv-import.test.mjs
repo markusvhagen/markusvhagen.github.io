@@ -147,7 +147,7 @@ test('ultra distances and triathlon results stay in their submitted fields witho
   assert.ok(triathlon.some(row=>row.discipline==='triathlon'&&row.time==='4:44:47'));
 });
 
-test('Thea’s confirmed 5000 m keeps track precision without authorizing a road PB',()=>{
+test('Thea’s explicit dual-surface approval retains track precision and floors road seconds',()=>{
   const reference=latestReferences('thea-elise-andersen').find(row=>row.type==='track'&&row.distance==='5000 m');
   assert.ok(reference);
   assert.equal(reference.rawValue,'24:57,71');
@@ -156,8 +156,31 @@ test('Thea’s confirmed 5000 m keeps track precision without authorizing a road
   assert.equal(equal.manualBaseline,'24:57.71');
   assert.equal(equal.isPersonalBest,true);
   assert.equal(history('thea-elise-andersen','track','5000 m','24:57.72').isPersonalBest,false);
-  assert.equal(history('thea-elise-andersen','road','5 km','24:57').hasManualBaseline,false);
-  assert.equal(history('thea-elise-andersen','road','5 km','24:57').isPersonalBest,false);
+  const road=history('thea-elise-andersen','road','5 km','24:57.99');
+  assert.equal(road.hasManualBaseline,true);
+  assert.equal(road.manualBaseline,'24:57');
+  assert.equal(road.isPersonalBest,true);
+  assert.equal(history('thea-elise-andersen','road','5 km','24:58').isPersonalBest,false);
+});
+
+test('Thea’s approved archived 10 km replaces the PB threshold while preserving the original CSV answer',async()=>{
+  const reference=latestReferences('thea-elise-andersen').find(row=>row.type==='road'&&row.distance==='10 km');
+  assert.equal(reference.time,'52:05');
+  assert.equal(reference.rawValue,'52:50');
+  assert.equal(reference.date,'2026-09-06');
+  assert.equal(reference.raceId,'trondheim-maraton-2026');
+  assert.equal(reference.userCorrection.previousTime,'52:50');
+  const field=latestSubmissions('thea-elise-andersen')[0].fields.find(row=>row.column==='10000m/10K gate personlig rekord');
+  assert.equal(field.rawValue,'52:50');
+  assert.equal(field.performances[0].resolvedTime,'52:05');
+  assert.equal(history('thea-elise-andersen','road','10 km','52:05.9').manualBaseline,'52:05');
+  assert.equal(history('thea-elise-andersen','road','10 km','52:05.9').isPersonalBest,true);
+  assert.equal(history('thea-elise-andersen','road','10 km','52:06').isPersonalBest,false);
+  const race=await read('data/races/trondheim-maraton-2026.json');
+  const result=derivePerformanceHistory([race],registry)[0].results.find(row=>row.athleteId==='thea-elise-andersen');
+  assert.equal(result.time,'52:05');
+  assert.equal(result.performanceHistory.manualBaseline,'52:05');
+  assert.equal(result.performanceHistory.isPersonalBest,true);
 });
 
 test('Nikolai and Arne’s sourced 10000 m results remain track-only and preserve submitted times',()=>{

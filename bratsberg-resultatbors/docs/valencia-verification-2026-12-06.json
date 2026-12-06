@@ -1,0 +1,98 @@
+{
+  "testsPassed": 72,
+  "athletes": 182,
+  "personalBestReferences": 322,
+  "races": 27,
+  "rawResults": 416,
+  "finishedResults": 398,
+  "pbBadges": 71,
+  "issues": [],
+  "unresolvedValencia": [],
+  "valencia": [
+    {
+      "name": "Morten Alsos",
+      "athleteId": "morten-alsos",
+      "time": "2:52:15",
+      "pb": false,
+      "baseline": "2:44:14"
+    },
+    {
+      "name": "Thomas Kjetland",
+      "athleteId": "thomas-kjetland",
+      "time": "2:30:44",
+      "pb": true,
+      "baseline": "2:32:54"
+    },
+    {
+      "name": "Stine Helena Bang Svendsen",
+      "athleteId": "stine-helena-bang-svendsen",
+      "time": "3:11:11",
+      "pb": true,
+      "baseline": "3:19:43"
+    },
+    {
+      "name": "Alf Bjørnar Bertnum",
+      "athleteId": "alf-bjornar-bertnum",
+      "time": "2:33:57",
+      "pb": true,
+      "baseline": "2:33:57"
+    },
+    {
+      "name": "Espen Røistad",
+      "athleteId": "espen-roistad",
+      "time": "2:34:03",
+      "pb": false,
+      "baseline": null
+    },
+    {
+      "name": "Ola Rossvoll",
+      "athleteId": "ola-rossvoll",
+      "time": "2:30:09",
+      "pb": true,
+      "baseline": "2:30:34"
+    },
+    {
+      "name": "Rolf Solheimdal Johansen",
+      "athleteId": "rolf-solheimdal-johansen",
+      "time": "2:52:38",
+      "pb": true,
+      "baseline": "2:53:07"
+    },
+    {
+      "name": "Nikolai Aarre Mæhlum",
+      "athleteId": "nikolai-aarre-maehlum",
+      "time": "2:30:09",
+      "pb": true,
+      "baseline": "2:34:11"
+    },
+    {
+      "name": "Tor Magne Volden",
+      "athleteId": "tor-magne-volden",
+      "time": "2:55:48",
+      "pb": true,
+      "baseline": "2:59:55"
+    },
+    {
+      "name": "Ane Gangås Bromset",
+      "athleteId": "ane-gangas-bromset",
+      "time": "3:34:06",
+      "pb": false,
+      "baseline": null
+    },
+    {
+      "name": "Julie Selboe",
+      "athleteId": "julie-selboe",
+      "time": "4:13:38",
+      "pb": true,
+      "baseline": "4:13:38"
+    }
+  ],
+  "baselineAudit": {
+    "oldPersonalBestsPreserved": true,
+    "oldCsvAndWaMetadataPreserved": true,
+    "oldRaceFilesPreserved": true,
+    "upcomingSourcePreserved": true,
+    "standaloneMatches": true,
+    "importIdempotent": true
+  }
+}

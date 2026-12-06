@@ -59,3 +59,9 @@ Den nye CSV-en viderefører de opprinnelige 44 svarene og legger til 16 innsendi
 Bjarne Austads nye svar er en delvis oppdatering av 3000 m. De øvrige blanke feltene registreres i `omittedFields`, ikke `emptyFields`; tidligere svar for disse kolonnene gjelder fortsatt. Nye fulle svar bevarer alle tomme felt. Utfylte bane-/terrengfelter i en kombinert kolonne gir ikke automatisk tomfeltunntak for gate.
 
 Nikolais 5000/10000 m, Arnes 10000 m og Theas 5000 m er identifisert som bane. Theas 24:57.71 beholder hundredelene. Fire av de nye tidsreferansene er terreng med eksplisitt løype-ID: `oppdal-fjellmaraton`, `fjellseterlopet` og `forbordsfjellet-opp`. `otherPersonalBests` er et separat kilderegister for ultra-/triatlonprestasjoner og inngår ikke i beregningen av ordinære løps-PB-er.
+
+## Theas avklaring 3. desember 2026
+
+Brukeren har uttrykkelig godkjent Thea Elise Andersens 24:57.71 for både 5000 m bane og 5 km gate. Dette er to separate referanser: 24:57.71 på bane og 24:57 på gate etter den eksisterende avrundingsregelen. Ingen generell overføring mellom bane og gate innføres.
+
+Hennes manuelle 10 km-referanse er korrigert fra 52:50 til 52:05 med Trondheim Maraton 6. september 2026 som godkjent kilde. Original CSV-verdi og rå løpsresultat er bevart. Registeret har nå 316 referanser. Se `thea-pb-user-clarification-2026-12-03.json`.

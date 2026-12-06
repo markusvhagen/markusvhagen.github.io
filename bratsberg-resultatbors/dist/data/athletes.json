@@ -5604,16 +5604,18 @@
         {
           "type": "road",
           "distance": "10 km",
-          "time": "52:50",
-          "date": null,
-          "source": "PB oppgitt av utøveren i den oppdaterte CSV-en.",
-          "evidenceKind": "athlete-submitted-personal-best",
+          "time": "52:05",
+          "date": "2026-09-06",
+          "source": "Brukerbekreftet PB fra resultatarkivet: Trondheim Maraton 2026, 10 km, 52:05.",
+          "evidenceKind": "user-confirmed-archive-result",
           "userApproved": true,
           "classification": {
-            "status": "context-inferred",
+            "status": "user-confirmed",
             "checkedAt": "2026-12-03",
-            "basis": "Enkel 5/10-km-tid tolket som gate etter tidligere brukerpresisering; ikke kopiert til bane.",
-            "sources": []
+            "basis": "10 km gate fra eksisterende arkivresultat, godkjent som PB av brukeren.",
+            "sources": [
+              "https://live.eqtiming.com/79896"
+            ]
           },
           "sourceFile": "Bratsberg Friidrett - Dine PBs 2.csv",
           "sourceLibraryFileId": "libfile_fde3_f-44dcc00a248c8191bc0dc97f921541f8_6216c7925b388191ae76510d1395fadc",
@@ -5621,7 +5623,21 @@
           "sourceColumn": "10000m/10K gate personlig rekord",
           "rawValue": "52:50",
           "asOf": "2026-12-02",
-          "importedAt": "2026-12-03"
+          "importedAt": "2026-12-03",
+          "raceId": "trondheim-maraton-2026",
+          "eventName": "Trondheim Maraton",
+          "sourceUrl": "https://live.eqtiming.com/79896",
+          "timeBasis": "unspecified",
+          "approvedAt": "2026-12-03",
+          "userCorrection": {
+            "approvedAt": "2026-12-03",
+            "previousTime": "52:50",
+            "time": "52:05",
+            "raceId": "trondheim-maraton-2026",
+            "raceDate": "2026-09-06",
+            "sourceUrl": "https://live.eqtiming.com/79896",
+            "basis": "Brukeren har godkjent eksisterende 10 km-resultat i arkivet som ny PB-referanse."
+          }
         },
         {
           "type": "road",
@@ -5644,6 +5660,33 @@
           "rawValue": "1:50:00",
           "asOf": "2026-12-02",
           "importedAt": "2026-12-03"
+        },
+        {
+          "type": "road",
+          "distance": "5 km",
+          "time": "24:57",
+          "date": null,
+          "source": "Brukeren har uttrykkelig godkjent samme oppgitte tid for både 5 km gate og 5000 m bane. Gate rundes ned til hele sekunder.",
+          "evidenceKind": "athlete-submitted-personal-best",
+          "userApproved": true,
+          "classification": {
+            "status": "user-confirmed",
+            "checkedAt": "2026-12-03",
+            "basis": "Uttrykkelig unntak for Thea: bruk 24:57.71 som referanse for både bane og gate; gate sammenlignes som 24:57.",
+            "appliesTo": [
+              "track:5000 m",
+              "road:5 km"
+            ]
+          },
+          "sourceFile": "Bratsberg Friidrett - Dine PBs 2.csv",
+          "sourceLibraryFileId": "libfile_fde3_f-44dcc00a248c8191bc0dc97f921541f8_6216c7925b388191ae76510d1395fadc",
+          "sourceRow": 60,
+          "sourceColumn": "5000m/5K gate personlig rekord",
+          "rawValue": "24:57,71",
+          "asOf": "2026-12-02",
+          "importedAt": "2026-12-03",
+          "reportedTime": "24:57.71",
+          "approvedAt": "2026-12-03"
         }
       ],
       "manualPbSubmissions": [
@@ -5675,6 +5718,23 @@
                       "https://norway.opentrack.run/nb/x/2025/NOR/kmlangst25/event/T3/"
                     ]
                   }
+                },
+                {
+                  "time": "24:57",
+                  "type": "road",
+                  "distance": "5 km",
+                  "status": "imported",
+                  "personalBestIndex": 3,
+                  "classification": {
+                    "status": "user-confirmed",
+                    "checkedAt": "2026-12-03",
+                    "basis": "Uttrykkelig unntak for Thea: bruk 24:57.71 som referanse for både bane og gate; gate sammenlignes som 24:57.",
+                    "appliesTo": [
+                      "track:5000 m",
+                      "road:5 km"
+                    ]
+                  },
+                  "approvedAt": "2026-12-03"
                 }
               ],
               "status": "imported-or-confirmed"
@@ -5690,10 +5750,22 @@
                   "status": "imported",
                   "personalBestIndex": 1,
                   "classification": {
-                    "status": "context-inferred",
+                    "status": "user-confirmed",
                     "checkedAt": "2026-12-03",
-                    "basis": "Enkel 5/10-km-tid tolket som gate etter tidligere brukerpresisering; ikke kopiert til bane.",
-                    "sources": []
+                    "basis": "10 km gate fra eksisterende arkivresultat, godkjent som PB av brukeren.",
+                    "sources": [
+                      "https://live.eqtiming.com/79896"
+                    ]
+                  },
+                  "resolvedTime": "52:05",
+                  "userCorrection": {
+                    "approvedAt": "2026-12-03",
+                    "previousTime": "52:50",
+                    "time": "52:05",
+                    "raceId": "trondheim-maraton-2026",
+                    "raceDate": "2026-09-06",
+                    "sourceUrl": "https://live.eqtiming.com/79896",
+                    "basis": "Brukeren har godkjent eksisterende 10 km-resultat i arkivet som ny PB-referanse."
                   }
                 }
               ],
@@ -5743,7 +5815,12 @@
             }
           ]
         }
-      ]
+      ],
+      "personalBestUserClarification": {
+        "approvedAt": "2026-12-03",
+        "report": "thea-pb-user-clarification-2026-12-03.json",
+        "policy": "24:57.71 gjelder uttrykkelig både 5000 m bane og 5 km gate (24:57). 52:05 fra Trondheim Maraton er bekreftet PB på 10 km gate."
+      }
     },
     {
       "id": "kristin-ronning",
@@ -6890,9 +6967,27 @@
     {
       "id": "alf-bjornar-bertnum",
       "name": "Alf Bjørnar Bertnum",
-      "aliases": [],
+      "aliases": [
+        "Alf Bjørnar Berntum"
+      ],
       "photo": null,
-      "personalBests": [],
+      "personalBests": [
+        {
+          "type": "road",
+          "distance": "Maraton",
+          "time": "2:33:57",
+          "date": "2026-12-06",
+          "raceId": "valencia-maraton-2026",
+          "eventName": "Valencia Maraton",
+          "timeBasis": "unspecified",
+          "source": "Brukeren har uttrykkelig bekreftet denne Valencia-tiden som PB.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json"
+        }
+      ],
       "birthYear": 1989,
       "birthYearSource": {
         "fileName": "02ResultListsSluttresultater.pdf",
@@ -10614,7 +10709,10 @@
     {
       "id": "stine-helena-bang-svendsen",
       "name": "Stine Helena Bang Svendsen",
-      "aliases": [],
+      "aliases": [
+        "Stine H Bang Svendsen",
+        "Stine Helena Svendsen"
+      ],
       "photo": null,
       "personalBests": [
         {
@@ -13700,7 +13798,23 @@
         "status": "unconfirmed",
         "note": "Navnevariant fra påmeldingslisten; profilene holdes separate til identiteten er bekreftet."
       },
-      "personalBests": []
+      "personalBests": [
+        {
+          "type": "road",
+          "distance": "Maraton",
+          "time": "4:13:38",
+          "date": "2026-12-06",
+          "raceId": "valencia-maraton-2026",
+          "eventName": "Valencia Maraton",
+          "timeBasis": "unspecified",
+          "source": "Brukeren har uttrykkelig bekreftet denne Valencia-tiden som PB.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json"
+        }
+      ]
     },
     {
       "id": "oystein-haugen",
@@ -18420,6 +18534,90 @@
               "rawValue": ""
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "morten-alsos",
+      "name": "Morten Alsos",
+      "aliases": [],
+      "photo": null,
+      "personalBests": [
+        {
+          "type": "road",
+          "distance": "Maraton",
+          "time": "2:44:14",
+          "date": null,
+          "asOf": "2026-12-06",
+          "eventName": "Frankfurt maraton",
+          "eventYear": 2025,
+          "source": "PB oppgitt av brukeren sammen med Valencia-resultatene 06.12.2026.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json",
+          "classification": {
+            "status": "user-confirmed",
+            "basis": "Navngitt gateløp oppgitt av brukeren."
+          }
+        },
+        {
+          "type": "road",
+          "distance": "Halvmaraton",
+          "time": "1:16:53",
+          "date": null,
+          "asOf": "2026-12-06",
+          "eventName": "Berlin halvmaraton",
+          "eventYear": 2023,
+          "source": "PB oppgitt av brukeren sammen med Valencia-resultatene 06.12.2026.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json",
+          "classification": {
+            "status": "user-confirmed",
+            "basis": "Navngitt gateløp oppgitt av brukeren."
+          }
+        },
+        {
+          "type": "road",
+          "distance": "10 km",
+          "time": "35:25",
+          "date": null,
+          "asOf": "2026-12-06",
+          "eventName": "Rekordmila",
+          "eventYear": 2023,
+          "source": "PB oppgitt av brukeren sammen med Valencia-resultatene 06.12.2026.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json",
+          "classification": {
+            "status": "user-confirmed",
+            "basis": "Navngitt gateløp oppgitt av brukeren."
+          }
+        },
+        {
+          "type": "road",
+          "distance": "5 km",
+          "time": "16:53",
+          "date": null,
+          "asOf": "2026-12-06",
+          "eventName": "Moanfemmeren",
+          "eventYear": 2025,
+          "source": "PB oppgitt av brukeren sammen med Valencia-resultatene 06.12.2026.",
+          "evidenceKind": "user-confirmed-personal-best",
+          "userApproved": true,
+          "approvedAt": "2026-12-06",
+          "importedAt": "2026-12-06",
+          "sourceReport": "valencia-maraton-import-2026-12-06.json",
+          "classification": {
+            "status": "user-confirmed",
+            "basis": "Navngitt gateløp oppgitt av brukeren."
+          }
         }
       ]
     }

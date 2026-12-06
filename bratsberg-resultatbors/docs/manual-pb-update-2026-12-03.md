@@ -1,5 +1,7 @@
 # Nye PB-svar – 3. desember 2026
 
+Etterfølgende brukeravklaring: Theas 5 km gjelder både gate (24:57) og bane (24:57.71). Hennes 10 km-referanse er oppdatert til 52:05. Rapporten nedenfor dokumenterer den opprinnelige importen; se `thea-pb-user-clarification-2026-12-03.json` for rettelsen.
+
 Importert fra `Bratsberg Friidrett - Dine PBs 2.csv`. De første 44 svarene er identiske med forrige CSV og er ikke importert på nytt. Tidligere brukeravklaringer og godkjente WA-data er bevart. Maratontoppen er ikke lagt til.
 
 ## Omfang
