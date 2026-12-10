@@ -1,0 +1,94 @@
+/* A compact statistics sheet, with the club's rows as the only strong colour. */
+.marathon-heading { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:12px 0 26px; }
+.marathon-eyebrow { font-size:11px; text-transform:uppercase; font-weight:650; letter-spacing:1.8px; }
+.marathon-eyebrow span { color:#a4a59e; margin:0 9px; }
+.marathon-heading h2 { font:600 clamp(44px,6vw,68px)/1.08 var(--display); letter-spacing:-.7px; margin:10px 0 10px; }
+.marathon-heading h2>span { color:#e31b2b; }
+.marathon-intro { font-size:14px; color:#686d68; }
+.marathon-year { font:500 72px/1 var(--display); letter-spacing:-2px; color:#b7bab0; border-left:1px solid #dcded5; padding-left:30px; }
+.marathon-source-status { border-top:1px solid #dcded5; padding:12px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px 24px; font-size:11px; color:#636961; }
+.marathon-source-status p:first-child { font-weight:600; }
+.marathon-controls { display:flex; align-items:center; gap:18px; margin:16px 0 24px; }
+.marathon-gender { display:flex; padding:4px; background:#e9ebe4; border-radius:5px; flex-shrink:0; gap:3px; }
+.marathon-gender button { min-height:40px; padding:8px 24px; border-radius:3px; font-weight:650; font-size:13px; }
+.marathon-gender button[aria-pressed="true"] { background:var(--ink); color:white; }
+.marathon-search { flex:1; min-width:160px; }
+.marathon-search input { width:100%; height:48px; border:1px solid #d8dbd2; border-radius:4px; background:white; padding:0 14px; color:var(--ink); font-size:13px; }
+.marathon-club-filter { display:flex; align-items:center; gap:9px; font-weight:600; font-size:12px; white-space:nowrap; cursor:pointer; min-height:44px; }
+.marathon-club-filter input { width:17px; height:17px; margin:0; accent-color:#df1428; }
+.marathon-summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 0 12px; font-size:12px; }
+.marathon-summary p:first-child { display:flex; align-items:center; gap:6px; }
+.marathon-summary p:last-child { font-size:11px; color:#686d68; }
+.marathon-red-key { display:inline-block; width:8px; height:8px; background:#e31b2b; margin-right:4px; flex-shrink:0; }
+.marathon-table-wrap { overflow:auto; border:1px solid #d8dbd2; border-radius:3px; background:white; scrollbar-width:thin; }
+.marathon-table-wrap:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+.marathon-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; line-height:1.4; font-variant-numeric:tabular-nums; }
+.marathon-col-rank { width:6%; }.marathon-col-name { width:36%; }.marathon-col-birth { width:7%; }.marathon-col-time { width:12%; }.marathon-col-event { width:28%; }.marathon-col-date { width:11%; }
+.marathon-table th,.marathon-table td { padding:13px 16px; border-bottom:1px solid #e3e6df; border-right:1px solid #edf0e8; text-align:left; }
+.marathon-table th:last-child,.marathon-table td:last-child { border-right:0; }
+.marathon-table thead th { background:#e9ece3; color:#646b60; font-size:10px; font-weight:650; text-transform:uppercase; letter-spacing:1px; padding-top:12px; padding-bottom:12px; }
+.marathon-table tbody tr:nth-child(even) { background:#fafbf8; }
+.marathon-table tbody tr:last-child>* { border-bottom:0; }
+.marathon-table .marathon-rank { font-size:11px; text-align:right; color:#747a70; background:#f0f2eb; padding-left:6px; }
+.marathon-table .marathon-name { font-weight:550; }
+.marathon-table .marathon-time { text-align:right; white-space:nowrap; font-weight:700; }
+.marathon-table tbody .marathon-time { font-size:15px; letter-spacing:.2px; }
+.marathon-table .marathon-birth { color:#747a70; font-size:11px; text-align:center; }
+.marathon-event { color:#60675c; font-size:12px; }
+.marathon-date { white-space:nowrap; font-size:11px; color:#747a70; }
+.marathon-table tbody tr.marathon-club-row { background:#e31b2b; color:white; }
+.marathon-table .marathon-club-row>* { border-color:#f05864; color:white; }
+.marathon-table .marathon-club-row .marathon-rank { background:#cb1422; color:white; }
+.marathon-club-label { display:inline-block; margin-left:10px; font-size:9px; line-height:1.5; padding:1px 5px; border:1px solid #ffffff94; border-radius:2px; font-weight:600; vertical-align:middle; }
+.marathon-table .marathon-empty { padding:45px 16px; text-align:center; color:#686d68; font-size:14px; }
+.marathon-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; font-size:11px; color:#636961; }
+.marathon-footer>p { display:flex; align-items:center; gap:4px; }
+.marathon-source-links { display:flex; flex-wrap:wrap; gap:16px; }
+.marathon-source-links a { text-decoration:underline; text-underline-offset:3px; }
+.marathon-method { font-size:12px; color:#636961; border-top:1px solid var(--line); margin-bottom:40px; padding-top:16px; }
+.marathon-method summary { cursor:pointer; font-weight:600; min-height:36px; }
+.marathon-method>div { max-width:780px; line-height:1.7; }
+.marathon-method p+p { margin-top:8px; }
+.marathon-home-link { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:20px 24px; border:1px solid #d8dbd2; border-left:4px solid #e31b2b; background:#fff; margin:0 0 35px; }
+.marathon-home-link strong { font:600 29px/1.2 var(--display); display:block; }
+.marathon-home-link small { display:block; color:#686d68; font-size:12px; margin-top:4px; }
+.marathon-home-link>span:last-child { font-size:24px; }
+.marathon-home-link:hover { background:#f0f2eb; }
+@media(min-width:761px) and (max-width:1050px){
+  .marathon-table th,.marathon-table td { padding-left:10px; padding-right:10px; }
+  .marathon-club-label { display:table; margin:4px 0 0; }
+}
+@media(max-width:760px){
+  .marathon-heading { align-items:flex-start; padding-top:4px; gap:12px; }
+  .marathon-eyebrow { font-size:10px; letter-spacing:1.3px; }
+  .marathon-heading h2 { font-size:42px; }
+  .marathon-intro { font-size:13px; max-width:260px; }
+  .marathon-year { font-size:38px; padding-left:13px; letter-spacing:-1px; margin-top:30px; }
+  .marathon-source-status { font-size:12px; display:block; line-height:1.6; }
+  .marathon-controls { display:grid; grid-template-columns:1fr auto; gap:12px; margin-top:12px; }
+  .marathon-gender { grid-row:1; }
+  .marathon-gender button { flex:1; padding:8px 14px; min-height:40px; }
+  .marathon-search { grid-row:2; grid-column:1/-1; }
+  .marathon-search input { font-size:16px; }
+  .marathon-club-filter { grid-row:1; font-size:12px; }
+  .marathon-summary { font-size:11px; gap:8px; }
+  .marathon-summary p:last-child { font-size:10px; }
+  .marathon-table { width:580px; min-width:100%; }
+  .marathon-col-rank { width:30px; }.marathon-col-name { width:172px; }.marathon-col-birth { width:0; }.marathon-col-time { width:80px; }.marathon-col-event { width:210px; }.marathon-col-date { width:88px; }
+  .marathon-table th,.marathon-table td { padding:12px 10px; }
+  .marathon-table .marathon-birth,.marathon-col-birth { display:none; }
+  .marathon-club-label { display:table; margin:4px 0 0; }
+  .marathon-footer { align-items:flex-start; font-size:11px; }
+  .marathon-source-links { gap:6px; flex-direction:column; }
+  .marathon-method { font-size:13px; }
+  .marathon-home-link { padding:17px; }
+  .marathon-home-link small { font-size:12px; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .marathon-gender button,.marathon-home-link { transition:background .15s,color .15s; }
+}
+
+@media(max-width:360px){
+  .marathon-heading h2 { font-size:36px; }
+  .marathon-year { font-size:30px; padding-left:10px; }
+}

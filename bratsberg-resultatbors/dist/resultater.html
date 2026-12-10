@@ -1,15 +1,15 @@
 <!doctype html><html lang="nb"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resultatportalen · Bratsberg Friidrett</title>
-<meta name="description" content="Bratsberg Friidrett: løpsresultater, klubbrekorder, stafettrekorder og terminliste.">
+<meta name="description" content="Bratsberg Friidrett: løpsresultater, klubbrekorder, stafettrekorder, Maratontoppen og terminliste.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="athlete-cards.css"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="relays.css">
 <script type="module" src="app.js"></script><link rel="stylesheet" href="calendar.css">
-<link rel="stylesheet" href="race-extras.css"><link rel="stylesheet" href="age-grade-ui.css"><link rel="stylesheet" href="points-view.css"><link rel="stylesheet" href="mobile.css"></head>
+<link rel="stylesheet" href="race-extras.css"><link rel="stylesheet" href="age-grade-ui.css"><link rel="stylesheet" href="points-view.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="marathon-top.css"></head>
 <body data-page="portal"><a class="skip-link" href="#main">Hopp til innhold</a>
 <main id="main" class="page-shell portal-shell">
   <a class="back-link" href="index.html">← Til resultatbørsen</a>
   <h1 class="sr-only">Resultatportalen</h1>
-  <nav class="portal-tabs" aria-label="Resultatportal"><a href="#resultater" data-tab="resultater"><span>Løps<wbr>resultater</span></a><a href="#poengnoteringer" data-tab="poengnoteringer"><span>Poeng<wbr>noteringer</span></a><a href="#klubbrekorder" data-tab="klubbrekorder"><span>Klubb<wbr>rekorder</span></a><a href="#stafettrekorder" data-tab="stafettrekorder"><span>Stafett<wbr>rekorder</span></a><a href="#terminliste" data-tab="terminliste"><span>Terminliste</span></a></nav>
+  <nav class="portal-tabs" aria-label="Resultatportal"><a href="#resultater" data-tab="resultater"><span>Løps<wbr>resultater</span></a><a href="#poengnoteringer" data-tab="poengnoteringer"><span>Poeng<wbr>noteringer</span></a><a href="#maratontoppen" data-tab="maratontoppen"><span>Maraton<wbr>toppen</span></a><a href="#klubbrekorder" data-tab="klubbrekorder"><span>Klubb<wbr>rekorder</span></a><a href="#stafettrekorder" data-tab="stafettrekorder"><span>Stafett<wbr>rekorder</span></a><a href="#terminliste" data-tab="terminliste"><span>Terminliste</span></a></nav>
   <section id="results-panel" class="portal-panel" aria-labelledby="results-title">
     <h2 id="results-title" class="sr-only">Løpsresultater</h2>
     <p class="archive-result-count" id="result-count" role="status"></p>
@@ -41,6 +41,7 @@
     <form id="age-grade-form"><h2 id="age-grade-title">Alder til aldersjusterte poeng</h2><p id="age-grade-person" class="age-grade-person"></p><p id="age-grade-context"></p><label for="birth-year-input">Fødselsår</label><input id="birth-year-input" name="birthYear" type="number" step="1" inputmode="numeric" required autocomplete="off"><p>Fødselsåret lagres bare i denne nettleseren. Aldersjusteringen bruker løpsåret og utøverens kjønn. Du kan tilbakestille til utøverregisteret.</p><div class="age-grade-dialog-actions"><button type="submit" class="solid-button">Lagre fødselsår</button><button type="button" id="reset-birth-year">Tilbakestill</button><button type="button" id="cancel-birth-year">Avbryt</button></div></form>
   </dialog>
   </section>
+  <section id="marathon-panel" class="portal-panel" hidden aria-labelledby="marathon-title"><div id="marathon-root"></div></section>
   <section id="records-panel" class="portal-panel" hidden aria-labelledby="records-title">
     <div class="section-heading records-heading"><div><h2 id="records-title">Klubbrekorder</h2><p id="records-updated" class="records-updated"></p></div><div class="segmented record-gender" aria-label="Velg rekordklasse"><button data-gender="K" class="active" aria-pressed="true">Kvinner</button><button data-gender="M" aria-pressed="false">Menn</button></div></div>
     <div id="record-candidates" class="record-candidates" hidden></div>

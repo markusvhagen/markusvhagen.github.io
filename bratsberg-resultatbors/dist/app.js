@@ -9,6 +9,7 @@ import {renderRaceWinners,installRaceWinnerControls,renderRaceNews} from './race
 import {gradeRaceResult} from './age-grading.js';
 import {readBirthYearOverrides,writeBirthYearOverrides,validateBirthYear} from './age-grade-ui.js';
 import {mountPointsView} from './points-view.js';
+import {mountMarathonTop} from './marathon-top.js';
 import {performanceDate} from './record-check.js';
 const portal=document.body.dataset.page==='portal';
 let data;
@@ -67,6 +68,7 @@ function initPortal(){
       return {...result,ageGrade:{...ageGrade,ageBasis:'local-birth-year',localOverride:true}};
     })}));
   }
+  const marathonView=mountMarathonTop(document.querySelector('#marathon-root'),data.marathonTop);
   const pointsRoot=document.querySelector('#points-root');
   const pointsView=mountPointsView(pointsRoot,{getRaces:racesWithLocalAges,references:data.nationalPoints,onEditAge:openPointsAgeDialog});
   function raceSource(race){
@@ -269,7 +271,7 @@ function initPortal(){
     if(tab==='lop'){tab='resultater';if(id){clearFilters();raceExpansion.set(id,true);}}
     if(tab==='stafetter')tab='stafettrekorder';
     if(tab==='poeng')tab='poengnoteringer';
-    if(!['resultater','poengnoteringer','klubbrekorder','stafettrekorder','terminliste'].includes(tab))tab='resultater';
+    if(!['resultater','poengnoteringer','maratontoppen','klubbrekorder','stafettrekorder','terminliste'].includes(tab))tab='resultater';
     document.querySelectorAll('[data-tab]').forEach(a=>{a.classList.toggle('active',a.dataset.tab===tab);if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     const activeTab=document.querySelector('.portal-tabs [aria-current="page"]');
     const menu=activeTab?.parentElement;
@@ -280,15 +282,17 @@ function initPortal(){
     }
     document.querySelector('#results-panel').hidden=tab!=='resultater';
     document.querySelector('#points-panel').hidden=tab!=='poengnoteringer';
+    document.querySelector('#marathon-panel').hidden=tab!=='maratontoppen';
     document.querySelector('#records-panel').hidden=tab!=='klubbrekorder';
     document.querySelector('#relays-panel').hidden=tab!=='stafettrekorder';
     document.querySelector('#calendar-panel').hidden=tab!=='terminliste';
     if(tab==='resultater'){renderResults(linkedRace);if(linkedRace)requestAnimationFrame(()=>document.getElementById('race-'+linkedRace)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}
     if(tab==='klubbrekorder')renderRecords();
     if(tab==='poengnoteringer')pointsView.render();
+    if(tab==='maratontoppen')marathonView.render();
     if(tab==='stafettrekorder')renderRelays(document.querySelector('#relay-root'),data,id,relayGender);
     if(tab==='terminliste')renderCalendar(new Set(id ? [id] : []));
-    const pageNames={resultater:'Løpsresultater',poengnoteringer:'Poengnoteringer',klubbrekorder:'Klubbrekorder',stafettrekorder:'Stafettrekorder',terminliste:'Terminliste'};
+    const pageNames={resultater:'Løpsresultater',poengnoteringer:'Poengnoteringer',maratontoppen:'Maratontoppen',klubbrekorder:'Klubbrekorder',stafettrekorder:'Stafettrekorder',terminliste:'Terminliste'};
     document.title=pageNames[tab]+' · Bratsberg Friidrett';
   }
   window.addEventListener('hashchange',route);route();

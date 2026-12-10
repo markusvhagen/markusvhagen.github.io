@@ -192,6 +192,27 @@
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
       "userReportedPersonalBest": true
+    },
+    {
+      "athleteId": "morten-schei",
+      "sourceName": "Schei, Morten",
+      "gender": "M",
+      "distance": "Maraton",
+      "time": "2:29:23",
+      "netTime": "2:29:23",
+      "gunTime": "2:29:29",
+      "timeBasis": "net",
+      "status": "finished",
+      "bib": "4263",
+      "position": null,
+      "positionGender": null,
+      "positionGenderVerified": false,
+      "sourceType": "published-race-results",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-10",
+      "userReportedPersonalBest": true,
+      "personalBestNote": "Brukeren bekreftet ny PB rundt 2:29; nøyaktig nettotid kontrollert mot Kondis. Eksisterende CSV-referanse er 2:34:27."
     }
   ],
   "pendingResults": [
@@ -204,6 +225,28 @@
       "athleteId": "anette-leistad",
       "name": "Anette Leistad",
       "status": "awaiting-result"
+    }
+  ],
+  "winners": [
+    {
+      "distance": "Maraton",
+      "scope": "overall-gender",
+      "men": {
+        "name": "Tesfaye Deriba",
+        "time": "2:03:11",
+        "timeBasis": "gun",
+        "verified": true,
+        "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/deriba-and-ngetich-valencia-marathon/",
+        "checkedAt": "2026-12-10"
+      },
+      "women": {
+        "name": "Agnes Ngetich",
+        "time": "2:15:31",
+        "timeBasis": "gun",
+        "verified": true,
+        "sourceUrl": "https://www.valenciaciudaddelrunning.com/en/deriba-and-ngetich-valencia-marathon/",
+        "checkedAt": "2026-12-10"
+      }
     }
   ]
 }

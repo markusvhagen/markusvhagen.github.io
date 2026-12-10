@@ -48,17 +48,18 @@ export function prepareResultsData(input){
 export async function loadData(){
   const index=await getJSON('data/index.json');
   if(!Array.isArray(index.races))throw new Error('Ugyldig løpsoversikt.');
-  const [races,records,upcoming,portraits,relays,athletes,nationalPoints]=await Promise.all([
+  const [races,records,upcoming,portraits,relays,athletes,nationalPoints,marathonTop]=await Promise.all([
     Promise.all(index.races.map(getJSON)),getJSON(index.records),getJSON(index.upcoming),
     index.portraits?getJSON(index.portraits).catch(()=>({})):Promise.resolve({}),
     index.relays?getJSON(index.relays):Promise.resolve([]),
     index.athletes?getJSON(index.athletes):Promise.resolve(null),
-    index.nationalPoints?getJSON(index.nationalPoints).catch(()=>({year:2026,entries:[],loadError:true})):Promise.resolve({entries:[]})
+    index.nationalPoints?getJSON(index.nationalPoints).catch(()=>({year:2026,entries:[],loadError:true})):Promise.resolve({entries:[]}),
+    index.marathonTop?getJSON(index.marathonTop).catch(()=>({entries:[],loadError:true})):Promise.resolve({entries:[]})
   ]);
   races.forEach(r=>{if(!r.id||!r.name||!Array.isArray(r.results)||!Array.isArray(r.distances))throw new Error('Ugyldig løpsdata.');});
   return prepareResultsData({...index,races:races.sort((a,b)=>b.date.localeCompare(a.date)),records,
     upcoming:upcoming.sort((a,b)=>a.date.localeCompare(b.date)),
     portraits:portraits&&typeof portraits==='object'&&!Array.isArray(portraits)?portraits:{},
-    relays,athletes,nationalPoints});
+    relays,athletes,nationalPoints,marathonTop});
 }
 export function showError(el){el.innerHTML='<div class="error-state"><strong>Resultatene er ikke tilgjengelige akkurat nå.</strong><p>Prøv å laste siden på nytt.</p><button class="solid-button" type="button">Prøv igjen</button></div>';el.querySelector('button').addEventListener('click',()=>location.reload());}

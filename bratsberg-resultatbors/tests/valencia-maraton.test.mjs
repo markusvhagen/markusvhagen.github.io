@@ -18,6 +18,7 @@ const athlete=id=>registry.athletes.find(row=>row.id===id);
 const result=id=>race.results.find(row=>row.athleteId===id);
 const suppliedTimes={
   'morten-alsos':'2:52:15',
+  'morten-schei':'2:29:23',
   'thomas-kjetland':'2:30:44',
   'stine-helena-bang-svendsen':'3:11:11',
   'alf-bjornar-bertnum':'2:33:57',
@@ -30,19 +31,19 @@ const suppliedTimes={
   'julie-selboe':'4:13:38'
 };
 const pbAthletes=[
-  'thomas-kjetland','stine-helena-bang-svendsen','alf-bjornar-bertnum',
+  'morten-schei','thomas-kjetland','stine-helena-bang-svendsen','alf-bjornar-bertnum',
   'ola-rossvoll','rolf-solheimdal-johansen','nikolai-aarre-maehlum',
   'tor-magne-volden','julie-selboe'
 ];
 
-test('Valencia preserves all eleven supplied finish times and one DNF without inventing pending results',()=>{
+test('Valencia preserves all twelve verified finish times and one DNF without inventing pending results',()=>{
   assert.ok(sourceRace);
   assert.equal(sourceRace.date,'2026-12-06');
   assert.equal(sourceRace.type,'road');
-  assert.equal(sourceRace.results.length,12);
-  assert.equal(sourceRace.results.filter(isFinishedResult).length,11);
-  assert.equal(race.results.length,11);
-  assert.equal(new Set(sourceRace.results.map(row=>row.athleteId)).size,12);
+  assert.equal(sourceRace.results.length,13);
+  assert.equal(sourceRace.results.filter(isFinishedResult).length,12);
+  assert.equal(race.results.length,12);
+  assert.equal(new Set(sourceRace.results.map(row=>row.athleteId)).size,13);
   for(const [id,time] of Object.entries(suppliedTimes)){
     assert.equal(result(id)?.time,time,id);
     assert.equal(result(id)?.distance,'Maraton',id);
@@ -56,11 +57,12 @@ test('Valencia preserves all eleven supplied finish times and one DNF without in
   }
 });
 
-test('Valencia assigns exactly eight supported PBs and no unsupported PB to Morten, Espen or Ane',()=>{
+test('Valencia assigns exactly nine supported PBs and no unsupported PB to Morten Alsos, Espen or Ane',()=>{
   assert.deepEqual(prepared.personalBestIssues,[]);
   const marked=race.results.filter(row=>row.performanceHistory.isPersonalBest).map(row=>row.athleteId).sort();
   assert.deepEqual(marked,[...pbAthletes].sort());
   assert.equal(result('morten-alsos').performanceHistory.manualBaseline,'2:44:14');
+  assert.equal(result('morten-schei').performanceHistory.manualBaseline,'2:34:27');
   for(const id of ['espen-roistad','ane-gangas-bromset']){
     assert.equal(result(id).performanceHistory.hasManualBaseline,false,id);
     assert.equal(result(id).performanceHistory.csvEmptyField,null,id);
@@ -69,6 +71,19 @@ test('Valencia assigns exactly eight supported PBs and no unsupported PB to Mort
   assert.equal(result('stine-helena-bang-svendsen').performanceHistory.manualBaseline,'3:19:43');
   assert.equal(result('ola-rossvoll').performanceHistory.manualBaseline,'2:30:34');
   assert.equal(result('nikolai-aarre-maehlum').performanceHistory.manualBaseline,'2:34:11');
+});
+
+test('Morten Schei uses the sourced net finish, keeps the gross time and preserves his submitted PB baseline',()=>{
+  const morten=result('morten-schei');
+  assert.equal(morten.time,'2:29:23');
+  assert.equal(morten.timeBasis,'net');
+  assert.equal(morten.netTime,'2:29:23');
+  assert.equal(morten.gunTime,'2:29:29');
+  assert.equal(morten.bib,'4263');
+  assert.equal(morten.positionGenderVerified,false,'The source rank is among Norwegian entrants, not all men');
+  assert.ok(morten.performanceHistory.isPersonalBest);
+  assert.equal(athlete('morten-schei').birthYear,1996,'Conflicting source age is not silently imported');
+  assert.equal(athlete('morten-schei').personalBests.find(pb=>pb.distance==='Maraton').time,'2:34:27');
 });
 
 test('Valencia matches the existing Alf and Rolf identities while leaving Julie’s unconfirmed duplicate separate',()=>{

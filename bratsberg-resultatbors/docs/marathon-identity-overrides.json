@@ -1,0 +1,12 @@
+[
+  {
+    "sourceName": "Morten Schei",
+    "athleteId": "morten-schei",
+    "sourceTime": "2:34:27",
+    "sourceDate": "2026-04-26",
+    "reviewedAt": "2026-12-10",
+    "basis": "Fullt navn og nøyaktig samme maraton-PB som i utøverens CSV. Brukeren opplyste 10. desember at Morten fikk ny PB rundt 2:29 i Valencia; Kondis dokumenterer startnummer 4263 med 2:29:23 netto. Koblingen godkjennes med denne tilleggsevidensen. Fødselsåret er fortsatt uavklart og skjules i årslisten.",
+    "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+    "birthYearPolicy": "Behold begge kildeverdiene i avviksdata; ikke endre utøverregisterets fødselsår."
+  }
+]

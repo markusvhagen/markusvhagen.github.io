@@ -99,7 +99,7 @@
     text-align: center;
     line-height: 1.35;
   }
-  .portal-shell > .portal-tabs > a:last-child { grid-column: 1 / -1; }
+  .portal-shell > .portal-tabs > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .portal-shell > .portal-tabs > a > span { min-width: 0; }
 }
 .archive-toolbar select,
