@@ -9,7 +9,7 @@ import {renderRaceWinners,installRaceWinnerControls,renderRaceNews} from './race
 import {gradeRaceResult} from './age-grading.js';
 import {readBirthYearOverrides,writeBirthYearOverrides,validateBirthYear} from './age-grade-ui.js';
 import {mountPointsView} from './points-view.js';
-import {mountMarathonTop} from './marathon-top.js';
+import {mountNationalRankings} from './national-rankings.js?v=3acf5c2f';
 import {performanceDate} from './record-check.js';
 const portal=document.body.dataset.page==='portal';
 let data;
@@ -68,7 +68,7 @@ function initPortal(){
       return {...result,ageGrade:{...ageGrade,ageBasis:'local-birth-year',localOverride:true}};
     })}));
   }
-  const marathonView=mountMarathonTop(document.querySelector('#marathon-root'),data.marathonTop);
+  const nationalView=mountNationalRankings(document.querySelector('#national-root'),data);
   const pointsRoot=document.querySelector('#points-root');
   const pointsView=mountPointsView(pointsRoot,{getRaces:racesWithLocalAges,references:data.nationalPoints,onEditAge:openPointsAgeDialog});
   function raceSource(race){
@@ -263,15 +263,18 @@ function initPortal(){
   }
   calendarList.addEventListener('click',e=>{const b=e.target.closest('[data-calendar]');if(!b)return;const opened=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(opened));document.getElementById('participants-'+b.dataset.calendar).hidden=!opened;});
   function route(){
+    nationalView.close();
     if(filterDialog.open)filterDialog.close();
     if(ageDialog.open)ageDialog.close();
-    let [tab,id,relayGender]=location.hash.slice(1).split('/');
+    let [tab,id,subSelection]=location.hash.slice(1).split('/');
     try{id=id?decodeURIComponent(id):null;}catch{id=null;}
     const linkedRace=tab==='lop'?id:null;
     if(tab==='lop'){tab='resultater';if(id){clearFilters();raceExpansion.set(id,true);}}
     if(tab==='stafetter')tab='stafettrekorder';
     if(tab==='poeng')tab='poengnoteringer';
-    if(!['resultater','poengnoteringer','maratontoppen','klubbrekorder','stafettrekorder','terminliste'].includes(tab))tab='resultater';
+    if(tab==='maratontoppen'){tab='norgesstatistikken';id='maraton-k';}
+    if(tab==='landsstatistikk'||tab==='landsstatistikken')tab='norgesstatistikken';
+    if(!['resultater','poengnoteringer','norgesstatistikken','klubbrekorder','stafettrekorder','terminliste'].includes(tab))tab='resultater';
     document.querySelectorAll('[data-tab]').forEach(a=>{a.classList.toggle('active',a.dataset.tab===tab);if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     const activeTab=document.querySelector('.portal-tabs [aria-current="page"]');
     const menu=activeTab?.parentElement;
@@ -282,17 +285,22 @@ function initPortal(){
     }
     document.querySelector('#results-panel').hidden=tab!=='resultater';
     document.querySelector('#points-panel').hidden=tab!=='poengnoteringer';
-    document.querySelector('#marathon-panel').hidden=tab!=='maratontoppen';
+    document.querySelector('#national-panel').hidden=tab!=='norgesstatistikken';
     document.querySelector('#records-panel').hidden=tab!=='klubbrekorder';
     document.querySelector('#relays-panel').hidden=tab!=='stafettrekorder';
     document.querySelector('#calendar-panel').hidden=tab!=='terminliste';
     if(tab==='resultater'){renderResults(linkedRace);if(linkedRace)requestAnimationFrame(()=>document.getElementById('race-'+linkedRace)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}
     if(tab==='klubbrekorder')renderRecords();
     if(tab==='poengnoteringer')pointsView.render();
-    if(tab==='maratontoppen')marathonView.render();
-    if(tab==='stafettrekorder')renderRelays(document.querySelector('#relay-root'),data,id,relayGender);
+    if(tab==='norgesstatistikken'){
+      const firstVisit=document.body.dataset.activePortalTab!==tab;
+      if(firstVisit && window.scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+      nationalView.render(id,subSelection);
+    }
+    document.body.dataset.activePortalTab=tab;
+    if(tab==='stafettrekorder')renderRelays(document.querySelector('#relay-root'),data,id,subSelection);
     if(tab==='terminliste')renderCalendar(new Set(id ? [id] : []));
-    const pageNames={resultater:'Løpsresultater',poengnoteringer:'Poengnoteringer',maratontoppen:'Maratontoppen',klubbrekorder:'Klubbrekorder',stafettrekorder:'Stafettrekorder',terminliste:'Terminliste'};
+    const pageNames={resultater:'Løpsresultater',poengnoteringer:'Poengnoteringer',norgesstatistikken:'Bratsberg i norgesstatistikken',klubbrekorder:'Klubbrekorder',stafettrekorder:'Stafettrekorder',terminliste:'Terminliste'};
     document.title=pageNames[tab]+' · Bratsberg Friidrett';
   }
   window.addEventListener('hashchange',route);route();
