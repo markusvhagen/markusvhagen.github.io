@@ -9,7 +9,7 @@ import {renderRaceWinners,installRaceWinnerControls,renderRaceNews} from './race
 import {gradeRaceResult} from './age-grading.js';
 import {readBirthYearOverrides,writeBirthYearOverrides,validateBirthYear} from './age-grade-ui.js';
 import {mountPointsView} from './points-view.js';
-import {mountNationalRankings} from './national-rankings.js?v=3acf5c2f';
+import {mountNationalRankings} from './national-rankings.js?v=c40a3c8d';
 import {performanceDate} from './record-check.js';
 const portal=document.body.dataset.page==='portal';
 let data;

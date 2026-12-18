@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "year": 2026,
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-14",
   "limitPerGender": 100,
   "scope": "road-marathon",
   "sources": [
@@ -11,9 +11,20 @@
       "name": "Kondis",
       "url": "https://www.kondis.no/statistikk/de-beste-2026-maraton-kvinner/1547450",
       "updatedAt": "2026-11-20",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-14",
       "includesValencia": false,
-      "inputSha256": "be049d6c0cacf9ccffff1e74a65e74ca0a2a9dc83d768789a7e7e51e5b997b85"
+      "rowCount": 994,
+      "inputSha256": "be049d6c0cacf9ccffff1e74a65e74ca0a2a9dc83d768789a7e7e51e5b997b85",
+      "supplement": {
+        "id": "valencia-2026",
+        "name": "Sportsidioten",
+        "author": "Gustav Vasdal",
+        "url": "https://www.sportsidioten.no/lop/nordmenn-i-valencia-marathon-2026/",
+        "verificationUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+        "eventName": "Valencia, ESP",
+        "date": "2026-12-06",
+        "checkedAt": "2026-12-14"
+      }
     },
     {
       "id": "kondis-menn",
@@ -21,9 +32,20 @@
       "name": "Kondis",
       "url": "https://www.kondis.no/statistikk/de-beste-2026-maraton-menn/1547444",
       "updatedAt": "2026-11-20",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-14",
       "includesValencia": false,
-      "inputSha256": "aff4b2126e1b42df94d701cf7c437e5396ee06c35dc6b998246f934afb93aca6"
+      "rowCount": 1094,
+      "inputSha256": "aff4b2126e1b42df94d701cf7c437e5396ee06c35dc6b998246f934afb93aca6",
+      "supplement": {
+        "id": "valencia-2026",
+        "name": "Sportsidioten",
+        "author": "Gustav Vasdal",
+        "url": "https://www.sportsidioten.no/lop/nordmenn-i-valencia-marathon-2026/",
+        "verificationUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+        "eventName": "Valencia, ESP",
+        "date": "2026-12-06",
+        "checkedAt": "2026-12-14"
+      }
     }
   ],
   "entries": [
@@ -53,7 +75,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 3,
+      "name": "Therese Johaug",
+      "gender": "K",
+      "time": "2:32:17",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 3
+    },
+    {
+      "rank": 4,
       "sourceRank": 3,
       "name": "Vibeke Jensen",
       "birthYear": 1995,
@@ -67,7 +100,7 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "sourceRank": 4,
       "name": "Runa Skrove Falch",
       "birthYear": 1990,
@@ -78,7 +111,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "sourceRank": 5,
       "name": "Camilla-Marie Flaaten",
       "birthYear": 1990,
@@ -92,7 +125,18 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 6,
+      "name": "Helena Hope",
+      "gender": "K",
+      "time": "2:40:37",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 7
+    },
+    {
+      "rank": 8,
       "sourceRank": 6,
       "name": "Eira Rapp",
       "birthYear": 2000,
@@ -106,7 +150,29 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 7,
+      "name": "Anja Kampenhøy",
+      "gender": "K",
+      "time": "2:42:50",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 9
+    },
+    {
+      "name": "Eva Simonsen",
+      "gender": "K",
+      "time": "2:42:51",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1995,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 10
+    },
+    {
+      "rank": 11,
       "sourceRank": 7,
       "name": "Caroline Scherman",
       "birthYear": 1998,
@@ -117,18 +183,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 8,
-      "sourceRank": 8,
-      "name": "Eva Simonsen",
-      "birthYear": 1995,
-      "gender": "K",
-      "time": "2:44:58",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 9,
+      "rank": 12,
       "sourceRank": 9,
       "name": "Live Tjemsland",
       "birthYear": 2002,
@@ -139,7 +194,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 10,
+      "rank": 13,
       "sourceRank": 10,
       "name": "Marit Haslie",
       "birthYear": 1993,
@@ -150,7 +205,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 11,
+      "rank": 14,
       "sourceRank": 11,
       "name": "Marte Gleditsch",
       "birthYear": 1991,
@@ -161,7 +216,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 12,
+      "rank": 15,
       "sourceRank": 12,
       "name": "Helene Støle Melsom Tungesvik",
       "birthYear": 1996,
@@ -172,7 +227,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 13,
+      "rank": 16,
       "sourceRank": 13,
       "name": "Silje Røynstrand",
       "birthYear": 1992,
@@ -183,7 +238,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 14,
+      "rank": 17,
       "sourceRank": 14,
       "name": "Brita Storaas Hansen",
       "birthYear": 1999,
@@ -194,7 +249,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 15,
+      "rank": 18,
       "sourceRank": 15,
       "name": "Stine Strand Isaksen",
       "birthYear": 1996,
@@ -205,7 +260,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 16,
+      "name": "Mia Walsøe Lehn",
+      "gender": "K",
+      "time": "2:47:01",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 2003,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 19
+    },
+    {
+      "rank": 20,
       "sourceRank": 16,
       "name": "Mari Fosse Vaksdal",
       "birthYear": 2001,
@@ -216,7 +282,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 17,
+      "rank": 21,
       "sourceRank": 17,
       "name": "Ingrid Brattabø",
       "birthYear": 2003,
@@ -227,7 +293,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 18,
+      "rank": 22,
       "sourceRank": 18,
       "name": "Sigrid Heradstveit",
       "birthYear": 2004,
@@ -238,7 +304,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 19,
+      "name": "Marianne Hilmarsen",
+      "gender": "K",
+      "time": "2:48:19",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 23
+    },
+    {
+      "rank": 24,
       "sourceRank": 19,
       "name": "Signe By Eide",
       "birthYear": 2001,
@@ -252,7 +329,7 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 20,
+      "rank": 25,
       "sourceRank": 20,
       "name": "Sigrun Gjølberg",
       "birthYear": 1991,
@@ -263,7 +340,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 21,
+      "rank": 26,
       "sourceRank": 21,
       "name": "Ragnhild Haukåen",
       "birthYear": 1996,
@@ -274,7 +351,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 22,
+      "rank": 27,
       "sourceRank": 22,
       "name": "Stine Dale",
       "birthYear": 1998,
@@ -285,7 +362,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 23,
+      "rank": 28,
       "sourceRank": 23,
       "name": "Janne Elin Vatnaland",
       "birthYear": 1991,
@@ -296,7 +373,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 24,
+      "name": "Line Valåmo",
+      "gender": "K",
+      "time": "2:51:26",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1988,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 29
+    },
+    {
+      "rank": 30,
       "sourceRank": 24,
       "name": "Heidi Pharo",
       "birthYear": 1987,
@@ -307,7 +395,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 25,
+      "rank": 31,
       "sourceRank": 25,
       "name": "Hannah Bentzen",
       "birthYear": 2003,
@@ -318,7 +406,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 26,
+      "name": "Martine Kristiansen",
+      "gender": "K",
+      "time": "2:53:43",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 32
+    },
+    {
+      "rank": 33,
       "sourceRank": 26,
       "name": "Marthe Langvatn Følvik",
       "birthYear": 1994,
@@ -329,7 +428,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 27,
+      "rank": 34,
       "sourceRank": 27,
       "name": "Josefine Brekke",
       "birthYear": 1995,
@@ -340,18 +439,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 28,
-      "sourceRank": 28,
-      "name": "Line Valåmo",
-      "birthYear": 1988,
-      "gender": "K",
-      "time": "2:54:17",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 29,
+      "rank": 35,
       "sourceRank": 29,
       "name": "Marita Thorsvik Hartz",
       "birthYear": 1986,
@@ -362,7 +450,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 30,
+      "rank": 36,
       "sourceRank": 30,
       "name": "Kerstin Kalsås",
       "birthYear": 1983,
@@ -373,7 +461,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 31,
+      "rank": 37,
       "sourceRank": 31,
       "name": "Karoline Olerud",
       "birthYear": 1987,
@@ -384,7 +472,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 32,
+      "rank": 38,
       "sourceRank": 32,
       "name": "Eline Megård Bjørgvik",
       "birthYear": 1986,
@@ -398,18 +486,7 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 33,
-      "sourceRank": 33,
-      "name": "Mia Walsøe Lehn",
-      "birthYear": 2003,
-      "gender": "K",
-      "time": "2:55:00",
-      "eventName": "Paris, FRA",
-      "date": "2026-04-12",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 34,
+      "rank": 39,
       "sourceRank": 34,
       "name": "Mari Kittelsen Gaardholm",
       "birthYear": 1997,
@@ -420,7 +497,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 35,
+      "rank": 40,
       "sourceRank": 35,
       "name": "Lisbeth Pedersen",
       "birthYear": 1975,
@@ -431,7 +508,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 36,
+      "rank": 41,
       "sourceRank": 36,
       "name": "Yngvild Kaspersen",
       "birthYear": 1995,
@@ -442,7 +519,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 36,
+      "rank": 41,
       "sourceRank": 36,
       "name": "Mari Guin",
       "birthYear": 1986,
@@ -453,7 +530,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 38,
+      "rank": 43,
       "sourceRank": 38,
       "name": "Renate Galleberg",
       "birthYear": 1981,
@@ -464,7 +541,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 39,
+      "rank": 44,
       "sourceRank": 39,
       "name": "Ingrid Syltern Nerland",
       "birthYear": 2002,
@@ -475,7 +552,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 40,
+      "rank": 45,
       "sourceRank": 40,
       "name": "Elise Røer Drabløs",
       "birthYear": 1995,
@@ -486,7 +563,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 41,
+      "name": "Kaisa Oestensen",
+      "gender": "K",
+      "time": "2:56:15",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 46
+    },
+    {
+      "rank": 47,
       "sourceRank": 41,
       "name": "Kathrine Madsen",
       "birthYear": 1984,
@@ -497,7 +585,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 42,
+      "name": "Elise Amdal",
+      "gender": "K",
+      "time": "2:56:32",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 48
+    },
+    {
+      "rank": 49,
       "sourceRank": 42,
       "name": "Kristin Lund Hansen",
       "birthYear": 1998,
@@ -508,7 +607,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 43,
+      "rank": 50,
       "sourceRank": 43,
       "name": "Elisabeth Rustad-Nilssen",
       "birthYear": 1988,
@@ -519,7 +618,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 44,
+      "rank": 51,
       "sourceRank": 44,
       "name": "Sigrid Karset",
       "birthYear": 1998,
@@ -530,7 +629,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 45,
+      "rank": 52,
       "sourceRank": 45,
       "name": "Therese Skeie",
       "birthYear": 1985,
@@ -541,7 +640,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 46,
+      "name": "Aslaug Veggeberg",
+      "gender": "K",
+      "time": "2:58:06",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 53
+    },
+    {
+      "rank": 54,
       "sourceRank": 47,
       "name": "Agnes Glosimot Dalen",
       "birthYear": 1998,
@@ -552,7 +662,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 47,
+      "rank": 55,
       "sourceRank": 48,
       "name": "Elin Pedersen Nystuen",
       "birthYear": 1994,
@@ -563,7 +673,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 48,
+      "rank": 56,
       "sourceRank": 49,
       "name": "Anne Marie Karlsen",
       "birthYear": 1984,
@@ -574,7 +684,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 49,
+      "rank": 57,
       "sourceRank": 50,
       "name": "Marte Jensen",
       "birthYear": 1991,
@@ -585,7 +695,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 50,
+      "rank": 58,
       "sourceRank": 51,
       "name": "Stine Larsen",
       "birthYear": 1993,
@@ -596,7 +706,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 51,
+      "rank": 59,
       "sourceRank": 52,
       "name": "Oda Barth Vedøy",
       "birthYear": 1986,
@@ -607,7 +717,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 52,
+      "rank": 60,
       "sourceRank": 53,
       "name": "Ingrid Ukkelberg",
       "birthYear": 1983,
@@ -618,7 +728,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 52,
+      "rank": 60,
       "sourceRank": 53,
       "name": "Ingvild Bratlie",
       "birthYear": 1995,
@@ -629,7 +739,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 54,
+      "rank": 62,
       "sourceRank": 55,
       "name": "Anne Jorun Hodne",
       "birthYear": 1984,
@@ -640,7 +750,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 55,
+      "rank": 63,
       "sourceRank": 56,
       "name": "Anette Leistad",
       "birthYear": 1984,
@@ -654,7 +764,7 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 56,
+      "rank": 64,
       "sourceRank": 57,
       "name": "Ingeborg Skrindo",
       "birthYear": 2004,
@@ -665,7 +775,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 57,
+      "rank": 65,
       "sourceRank": 58,
       "name": "Gry Rosenlund",
       "birthYear": 1982,
@@ -676,7 +786,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 57,
+      "rank": 65,
       "sourceRank": 58,
       "name": "Ane Høsflot Klæbo",
       "birthYear": 2003,
@@ -687,7 +797,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 59,
+      "rank": 67,
       "sourceRank": 60,
       "name": "Mari Gjølberg Ålerud",
       "birthYear": 1984,
@@ -698,7 +808,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 60,
+      "rank": 68,
       "sourceRank": 61,
       "name": "Nina Hovdahl-Brænd",
       "birthYear": 1986,
@@ -709,7 +819,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 61,
+      "rank": 69,
       "sourceRank": 62,
       "name": "Therese Dahl Årvik",
       "birthYear": 1994,
@@ -720,7 +830,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 61,
+      "rank": 69,
       "sourceRank": 62,
       "name": "Andrea Vikin",
       "birthYear": 2003,
@@ -731,7 +841,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 63,
+      "rank": 71,
       "sourceRank": 64,
       "name": "Kristine Bolseth",
       "birthYear": 1993,
@@ -742,7 +852,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 63,
+      "rank": 71,
       "sourceRank": 64,
       "name": "Hege Njå Bjørkmann",
       "birthYear": 1977,
@@ -753,7 +863,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 65,
+      "name": "Bodil Høstmælingen",
+      "gender": "K",
+      "time": "2:59:02",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 73
+    },
+    {
+      "rank": 74,
       "sourceRank": 66,
       "name": "Ellen Robberstad",
       "birthYear": 1990,
@@ -764,7 +885,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 66,
+      "rank": 75,
       "sourceRank": 67,
       "name": "Hanna Sæverås Breivold",
       "birthYear": 1990,
@@ -775,7 +896,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 67,
+      "rank": 76,
       "sourceRank": 68,
       "name": "Kristiane Stormoen",
       "birthYear": 1993,
@@ -786,7 +907,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 68,
+      "rank": 77,
       "sourceRank": 69,
       "name": "Viviana Hiis-Jørgensen",
       "birthYear": 1984,
@@ -797,7 +918,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 69,
+      "name": "Rebekka Haugland",
+      "gender": "K",
+      "time": "2:59:17",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 78
+    },
+    {
+      "rank": 79,
       "sourceRank": 70,
       "name": "Marte Ihrstad",
       "birthYear": 1976,
@@ -808,7 +940,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 70,
+      "rank": 80,
       "sourceRank": 71,
       "name": "Anne Fjørkenstad",
       "birthYear": 1983,
@@ -819,7 +951,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 71,
+      "rank": 81,
       "sourceRank": 72,
       "name": "Gerda Fasseland",
       "birthYear": 1985,
@@ -830,7 +962,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 71,
+      "rank": 81,
       "sourceRank": 72,
       "name": "Frida Norstrøm",
       "birthYear": 1996,
@@ -841,7 +973,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 73,
+      "rank": 83,
       "sourceRank": 74,
       "name": "Bine Karlsen Larsen",
       "birthYear": 1996,
@@ -852,7 +984,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 74,
+      "rank": 84,
       "sourceRank": 75,
       "name": "Julie Byhring",
       "birthYear": 1988,
@@ -863,7 +995,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 75,
+      "rank": 85,
       "sourceRank": 76,
       "name": "Martine Lorentzen Brenden",
       "birthYear": 2008,
@@ -874,7 +1006,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 76,
+      "rank": 86,
       "sourceRank": 77,
       "name": "Silje Nyborg",
       "birthYear": 1989,
@@ -885,7 +1017,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 77,
+      "rank": 87,
       "sourceRank": 78,
       "name": "Torunn Jensen",
       "birthYear": 1999,
@@ -896,7 +1028,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 78,
+      "rank": 88,
       "sourceRank": 79,
       "name": "Hanna Sandbakken Mørkved",
       "birthYear": 1997,
@@ -907,7 +1039,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 79,
+      "rank": 89,
       "sourceRank": 80,
       "name": "Marte Bjørsvik",
       "birthYear": 1987,
@@ -918,7 +1050,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 80,
+      "rank": 90,
       "sourceRank": 81,
       "name": "Julie Thorp",
       "birthYear": 1990,
@@ -929,7 +1061,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 81,
+      "rank": 91,
       "sourceRank": 82,
       "name": "Kristine Nes",
       "birthYear": 1998,
@@ -940,7 +1072,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 82,
+      "rank": 92,
       "sourceRank": 83,
       "name": "Isabell Lippert",
       "birthYear": 1991,
@@ -951,7 +1083,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 83,
+      "rank": 93,
       "sourceRank": 84,
       "name": "Isabelle Høeg Eriksen Reyes-Johannessen",
       "birthYear": 1990,
@@ -962,7 +1094,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 84,
+      "rank": 94,
       "sourceRank": 86,
       "name": "Grete Egeland",
       "birthYear": 1997,
@@ -973,7 +1105,18 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 85,
+      "name": "Oddbjorg Stokkeland",
+      "gender": "K",
+      "time": "3:02:29",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 95
+    },
+    {
+      "rank": 96,
       "sourceRank": 87,
       "name": "Jenni Brandt",
       "birthYear": 1997,
@@ -984,7 +1127,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 85,
+      "rank": 96,
       "sourceRank": 87,
       "name": "Julianne Fjær",
       "birthYear": 1996,
@@ -995,7 +1138,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 87,
+      "rank": 98,
       "sourceRank": 89,
       "name": "Andrine Sunde",
       "birthYear": 1993,
@@ -1006,7 +1149,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 88,
+      "rank": 99,
       "sourceRank": 90,
       "name": "Inger Dagny Saanum",
       "birthYear": 1963,
@@ -1017,7 +1160,7 @@
       "sourceId": "kondis-kvinner"
     },
     {
-      "rank": 89,
+      "rank": 100,
       "sourceRank": 91,
       "name": "Lisa Tenold",
       "birthYear": 1994,
@@ -1025,127 +1168,6 @@
       "time": "3:03:29",
       "eventName": "Chicago, USA",
       "date": "2026-10-11",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 90,
-      "sourceRank": 92,
-      "name": "Alexis Sophia Korbanova",
-      "birthYear": 1997,
-      "gender": "K",
-      "time": "3:03:51",
-      "eventName": "Tallinn, EST",
-      "date": "2026-09-13",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 91,
-      "sourceRank": 93,
-      "name": "Oddveig Odland",
-      "birthYear": 1981,
-      "gender": "K",
-      "time": "3:03:57",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 92,
-      "sourceRank": 94,
-      "name": "Kathrine Kvernmo",
-      "birthYear": 1993,
-      "gender": "K",
-      "time": "3:04:02",
-      "eventName": "Trondheim",
-      "date": "2026-09-06",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 92,
-      "sourceRank": 94,
-      "name": "Aina Louise Haukeland",
-      "birthYear": 1993,
-      "gender": "K",
-      "time": "3:04:02",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 94,
-      "sourceRank": 96,
-      "name": "Åshild Falch",
-      "birthYear": 1980,
-      "gender": "K",
-      "time": "3:04:03",
-      "eventName": "London, GBR",
-      "date": "2026-04-26",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 95,
-      "sourceRank": 97,
-      "name": "Charlotte Semin-Sanchis",
-      "birthYear": 1980,
-      "gender": "K",
-      "time": "3:04:04",
-      "eventName": "New York, USA",
-      "date": "2026-11-01",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 96,
-      "sourceRank": 98,
-      "name": "Katarina Linnea Nistad",
-      "birthYear": 2004,
-      "gender": "K",
-      "time": "3:04:12",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 97,
-      "sourceRank": 99,
-      "name": "Kari Lier",
-      "birthYear": 1976,
-      "gender": "K",
-      "time": "3:04:17",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 98,
-      "sourceRank": 100,
-      "name": "Camilla Sagstad",
-      "birthYear": 1983,
-      "gender": "K",
-      "time": "3:04:25",
-      "eventName": "Amsterdam, NED",
-      "date": "2026-10-18",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 99,
-      "sourceRank": 101,
-      "name": "Frida Anette Sollid",
-      "birthYear": 1995,
-      "gender": "K",
-      "time": "3:04:35",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-kvinner"
-    },
-    {
-      "rank": 100,
-      "sourceRank": 102,
-      "name": "Melinda Frigstad",
-      "birthYear": 1985,
-      "gender": "K",
-      "time": "3:04:37",
-      "eventName": "Mandal",
-      "date": "2026-08-22",
       "sourceId": "kondis-kvinner"
     },
     {
@@ -1171,7 +1193,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 3,
+      "name": "Jacob Boutera",
+      "gender": "M",
+      "time": "2:10:45",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Kondis",
+      "rank": 3
+    },
+    {
+      "name": "Eivind Øygard",
+      "gender": "M",
+      "time": "2:13:33",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1992,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 4
+    },
+    {
+      "rank": 5,
       "sourceRank": 3,
       "name": "Sjur Prestsæter",
       "birthYear": 1990,
@@ -1182,7 +1226,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 4,
+      "rank": 6,
       "sourceRank": 4,
       "name": "Sondre Nordstad Moen",
       "birthYear": 1991,
@@ -1193,7 +1237,18 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 5,
+      "name": "Sindre Buraas",
+      "gender": "M",
+      "time": "2:16:52",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 7
+    },
+    {
+      "rank": 8,
       "sourceRank": 6,
       "name": "Tedros Gebretensai Haile",
       "birthYear": 1999,
@@ -1204,7 +1259,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 6,
+      "rank": 9,
       "sourceRank": 7,
       "name": "Pål Golberg",
       "birthYear": 1990,
@@ -1215,18 +1270,40 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 7,
-      "sourceRank": 9,
-      "name": "Eivind Øygard",
-      "birthYear": 1992,
+      "name": "Arve Listaul",
       "gender": "M",
-      "time": "2:20:40",
-      "eventName": "Birmingham, GBR",
-      "date": "2026-08-16",
-      "sourceId": "kondis-menn"
+      "time": "2:19:16",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1994,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 10
     },
     {
-      "rank": 8,
+      "name": "Joakim Mohn",
+      "gender": "M",
+      "time": "2:19:57",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 11
+    },
+    {
+      "name": "Andreas Fossan",
+      "gender": "M",
+      "time": "2:21:33",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 12
+    },
+    {
+      "rank": 13,
       "sourceRank": 10,
       "name": "Martin Ukkelberg Sløgedal",
       "birthYear": 2005,
@@ -1237,18 +1314,51 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 9,
-      "sourceRank": 11,
       "name": "Andreas Myhre Sjurseth",
-      "birthYear": 1985,
       "gender": "M",
-      "time": "2:22:13",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-menn"
+      "time": "2:21:55",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1985,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 14
     },
     {
-      "rank": 10,
+      "name": "Rolf Steier",
+      "gender": "M",
+      "time": "2:21:55",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 14
+    },
+    {
+      "name": "Sondre Arne Hoff",
+      "gender": "M",
+      "time": "2:22:25",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 16
+    },
+    {
+      "name": "Sebastian Conrad Håkansson",
+      "gender": "M",
+      "time": "2:22:45",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1989,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 17
+    },
+    {
+      "rank": 18,
       "sourceRank": 12,
       "name": "Joar Thele",
       "birthYear": 1993,
@@ -1259,7 +1369,51 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 11,
+      "name": "William Solheim",
+      "gender": "M",
+      "time": "2:23:10",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1996,
+      "sourceId": "valencia-2026",
+      "timeSource": "Kondis",
+      "rank": 19
+    },
+    {
+      "name": "Øystein Takle Eide",
+      "gender": "M",
+      "time": "2:24:18",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1997,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 20
+    },
+    {
+      "name": "Halvard Bech",
+      "gender": "M",
+      "time": "2:24:20",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1992,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 21
+    },
+    {
+      "name": "Øyvind Moen Fjeld",
+      "gender": "M",
+      "time": "2:24:44",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 22
+    },
+    {
+      "rank": 23,
       "sourceRank": 13,
       "name": "Axel Mender",
       "birthYear": 2001,
@@ -1270,7 +1424,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 12,
+      "rank": 24,
       "sourceRank": 14,
       "name": "Pavel Laputjov",
       "birthYear": 1983,
@@ -1281,7 +1435,40 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 13,
+      "name": "Jostein Rogstad",
+      "gender": "M",
+      "time": "2:25:11",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 25
+    },
+    {
+      "name": "Simen Ellingsdalen",
+      "gender": "M",
+      "time": "2:25:24",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Kondis",
+      "rank": 26
+    },
+    {
+      "name": "André Pereira",
+      "gender": "M",
+      "time": "2:25:30",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 27
+    },
+    {
+      "rank": 28,
       "sourceRank": 15,
       "name": "Martin Stray Egeberg",
       "birthYear": 1993,
@@ -1292,18 +1479,18 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 14,
-      "sourceRank": 16,
-      "name": "Arve Listaul",
-      "birthYear": 1994,
+      "name": "Gjermund Blauenfeldt Naess",
       "gender": "M",
-      "time": "2:26:10",
-      "eventName": "New York, USA",
-      "date": "2026-11-01",
-      "sourceId": "kondis-menn"
+      "time": "2:25:59",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 29
     },
     {
-      "rank": 15,
+      "rank": 30,
       "sourceRank": 17,
       "name": "Jostein Nyquist",
       "birthYear": 1991,
@@ -1314,7 +1501,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 16,
+      "rank": 31,
       "sourceRank": 18,
       "name": "Nikolas Jon Aarland",
       "birthYear": 1988,
@@ -1325,7 +1512,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 17,
+      "name": "Even Rege",
+      "gender": "M",
+      "time": "2:26:41",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 32
+    },
+    {
+      "name": "Thomas Berntsen",
+      "gender": "M",
+      "time": "2:26:45",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 33
+    },
+    {
+      "rank": 34,
       "sourceRank": 19,
       "name": "Hamse Looyar",
       "birthYear": 1984,
@@ -1336,18 +1545,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 17,
-      "sourceRank": 19,
-      "name": "William Solheim",
-      "birthYear": 1996,
-      "gender": "M",
-      "time": "2:26:56",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 19,
+      "rank": 35,
       "sourceRank": 21,
       "name": "Frode Stenberg",
       "birthYear": 1986,
@@ -1358,7 +1556,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 20,
+      "rank": 36,
       "sourceRank": 22,
       "name": "Thomas Førland Asgautsen",
       "birthYear": 1989,
@@ -1369,7 +1567,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 21,
+      "rank": 37,
       "sourceRank": 23,
       "name": "Ulrik Hovig",
       "birthYear": 1990,
@@ -1383,7 +1581,18 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 22,
+      "name": "Kjell Arne Trælnes",
+      "gender": "M",
+      "time": "2:27:34",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 38
+    },
+    {
+      "rank": 39,
       "sourceRank": 24,
       "name": "Jørgen Jevne",
       "birthYear": 1987,
@@ -1394,7 +1603,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 23,
+      "rank": 40,
       "sourceRank": 25,
       "name": "Bjørn Erik Langstein",
       "birthYear": 1998,
@@ -1405,7 +1614,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 24,
+      "rank": 41,
       "sourceRank": 26,
       "name": "Kristian Frøyen",
       "birthYear": 1993,
@@ -1416,7 +1625,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 25,
+      "rank": 42,
       "sourceRank": 27,
       "name": "Bjørn André Aaslund",
       "birthYear": 1996,
@@ -1427,7 +1636,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 26,
+      "name": "Markus Løkke Granaas",
+      "gender": "M",
+      "time": "2:27:57",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 42
+    },
+    {
+      "name": "Lars Laulo",
+      "gender": "M",
+      "time": "2:28:09",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1998,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 44
+    },
+    {
+      "rank": 45,
       "sourceRank": 28,
       "name": "Mats Gabrielsen",
       "birthYear": 1991,
@@ -1438,18 +1669,40 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 27,
-      "sourceRank": 29,
-      "name": "Lars Laulo",
-      "birthYear": 1998,
+      "name": "Stian Skjorvestad",
       "gender": "M",
-      "time": "2:28:21",
-      "eventName": "Hamburg, GER",
-      "date": "2026-04-26",
-      "sourceId": "kondis-menn"
+      "time": "2:28:13",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 46
     },
     {
-      "rank": 28,
+      "name": "Ulrik Oedegaard",
+      "gender": "M",
+      "time": "2:28:20",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 47
+    },
+    {
+      "name": "Erlend Sørtveit",
+      "gender": "M",
+      "time": "2:28:23",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 48
+    },
+    {
+      "rank": 49,
       "sourceRank": 30,
       "name": "Bjørnar Stenberg",
       "birthYear": 1992,
@@ -1460,7 +1713,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 29,
+      "rank": 50,
       "sourceRank": 31,
       "name": "Kristoffer Lamøy",
       "birthYear": 1993,
@@ -1471,7 +1724,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 30,
+      "rank": 51,
       "sourceRank": 32,
       "name": "Per Jørgen Buseth",
       "birthYear": 1993,
@@ -1482,7 +1735,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 31,
+      "rank": 52,
       "sourceRank": 33,
       "name": "Per Anders Dugstad",
       "birthYear": 1998,
@@ -1493,7 +1746,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 32,
+      "name": "Patrick Stangbye",
+      "gender": "M",
+      "time": "2:28:40",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 53
+    },
+    {
+      "name": "Andreas Torsvik",
+      "gender": "M",
+      "time": "2:28:40",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 53
+    },
+    {
+      "rank": 55,
       "sourceRank": 35,
       "name": "Jarle Wermskog",
       "birthYear": 1983,
@@ -1504,7 +1779,40 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 33,
+      "name": "Eivind Igland",
+      "gender": "M",
+      "time": "2:28:58",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 56
+    },
+    {
+      "name": "Erlend Brevik",
+      "gender": "M",
+      "time": "2:29:03",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1997,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 57
+    },
+    {
+      "name": "Kristian Grue",
+      "gender": "M",
+      "time": "2:29:03",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 57
+    },
+    {
+      "rank": 59,
       "sourceRank": 36,
       "name": "Henning Halvorsen Offigstad",
       "birthYear": 1985,
@@ -1518,7 +1826,7 @@
       "clubMatch": "exact-name-or-registered-alias"
     },
     {
-      "rank": 34,
+      "rank": 60,
       "sourceRank": 37,
       "name": "Tor-Aanen Kallekleiv",
       "birthYear": 1983,
@@ -1529,7 +1837,22 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 35,
+      "club": "Bratsberg",
+      "clubMatch": "reviewed-name-and-matching-pb",
+      "athleteId": "morten-schei",
+      "sourceBirthYear": 2000,
+      "name": "Morten Schei",
+      "gender": "M",
+      "time": "2:29:23",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 61
+    },
+    {
+      "rank": 62,
       "sourceRank": 38,
       "name": "Åsmund Wiberg",
       "birthYear": 1999,
@@ -1540,7 +1863,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 36,
+      "rank": 63,
       "sourceRank": 39,
       "name": "Kristoffer Ingebrigtsen",
       "birthYear": 1988,
@@ -1551,7 +1874,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 37,
+      "rank": 64,
       "sourceRank": 40,
       "name": "Ole Christian Wendel",
       "birthYear": 1992,
@@ -1562,7 +1885,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 37,
+      "rank": 64,
       "sourceRank": 40,
       "name": "Magnus Løndal",
       "birthYear": 1988,
@@ -1573,7 +1896,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 39,
+      "rank": 66,
       "sourceRank": 42,
       "name": "Michal Brandebura",
       "birthYear": 1981,
@@ -1584,7 +1907,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 39,
+      "rank": 66,
       "sourceRank": 42,
       "name": "Tobias Gjerde",
       "birthYear": 2003,
@@ -1595,7 +1918,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 41,
+      "rank": 68,
       "sourceRank": 44,
       "name": "Tom-Rune Hønnås",
       "birthYear": 1993,
@@ -1606,7 +1929,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 42,
+      "rank": 69,
       "sourceRank": 45,
       "name": "Lars Peter Raknes",
       "birthYear": 1988,
@@ -1617,7 +1940,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 43,
+      "rank": 70,
       "sourceRank": 46,
       "name": "Joakim Hald Andersen",
       "birthYear": 1991,
@@ -1628,18 +1951,35 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 44,
-      "sourceRank": 47,
-      "name": "Erlend Brevik",
-      "birthYear": 1997,
+      "name": "Nikolai Aarre Mæhlum",
       "gender": "M",
-      "time": "2:30:06",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
+      "time": "2:30:09",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1985,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "athleteId": "nikolai-aarre-maehlum",
+      "club": "Bratsberg",
+      "clubMatch": "verified-race-result",
+      "rank": 71
     },
     {
-      "rank": 45,
+      "name": "Ola Rossvoll",
+      "gender": "M",
+      "time": "2:30:09",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1983,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "athleteId": "ola-rossvoll",
+      "club": "Bratsberg",
+      "clubMatch": "verified-race-result",
+      "rank": 71
+    },
+    {
+      "rank": 73,
       "sourceRank": 48,
       "name": "Vegard Wergeland Hansen",
       "birthYear": null,
@@ -1650,18 +1990,65 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 46,
-      "sourceRank": 49,
-      "name": "Øystein Takle Eide",
-      "birthYear": 1997,
+      "name": "Sander Deilkås",
       "gender": "M",
-      "time": "2:31:10",
-      "eventName": "Bergen",
-      "date": "2026-10-24",
-      "sourceId": "kondis-menn"
+      "time": "2:30:34",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 74
     },
     {
-      "rank": 47,
+      "name": "Jone Bjoernestad",
+      "gender": "M",
+      "time": "2:30:42",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 75
+    },
+    {
+      "name": "Thomas Kjetland",
+      "gender": "M",
+      "time": "2:30:44",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "athleteId": "thomas-kjetland",
+      "club": "Bratsberg",
+      "clubMatch": "verified-race-result",
+      "rank": 76
+    },
+    {
+      "name": "Sebastian Wilhelmsen",
+      "gender": "M",
+      "time": "2:30:55",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 77
+    },
+    {
+      "name": "Jarle Kvinlaug",
+      "gender": "M",
+      "time": "2:31:12",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 78
+    },
+    {
+      "rank": 79,
       "sourceRank": 50,
       "name": "Håkon Urdal",
       "birthYear": 1980,
@@ -1672,7 +2059,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 48,
+      "rank": 80,
       "sourceRank": 51,
       "name": "Mats Bergum",
       "birthYear": 1989,
@@ -1683,7 +2070,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 49,
+      "name": "Mats Jensen",
+      "gender": "M",
+      "time": "2:31:26",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 81
+    },
+    {
+      "name": "Anders Kirkhus",
+      "gender": "M",
+      "time": "2:31:27",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 82
+    },
+    {
+      "rank": 83,
       "sourceRank": 52,
       "name": "Morten Urdal Bakke",
       "birthYear": 1989,
@@ -1694,7 +2103,40 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 50,
+      "name": "Mads Berge Lien",
+      "gender": "M",
+      "time": "2:31:32",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 84
+    },
+    {
+      "name": "Jens Bjertnaes",
+      "gender": "M",
+      "time": "2:31:35",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 85
+    },
+    {
+      "name": "Olger Pedersen",
+      "gender": "M",
+      "time": "2:31:36",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": 1989,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 86
+    },
+    {
+      "rank": 87,
       "sourceRank": 53,
       "name": "Simen Jørstad Ringli",
       "birthYear": 2002,
@@ -1705,7 +2147,29 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 51,
+      "name": "Filip Oanes",
+      "gender": "M",
+      "time": "2:31:50",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 88
+    },
+    {
+      "name": "Trond Atle Smedsrud",
+      "gender": "M",
+      "time": "2:31:58",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 89
+    },
+    {
+      "rank": 90,
       "sourceRank": 54,
       "name": "Morten Dalhaug",
       "birthYear": 1992,
@@ -1716,7 +2180,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 52,
+      "rank": 91,
       "sourceRank": 55,
       "name": "Henrik Marius Laukli",
       "birthYear": 2001,
@@ -1727,7 +2191,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 53,
+      "rank": 92,
       "sourceRank": 56,
       "name": "Per-Christian Pedersen",
       "birthYear": 1986,
@@ -1738,7 +2202,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 54,
+      "rank": 93,
       "sourceRank": 57,
       "name": "Kristian Riseth Hammer",
       "birthYear": 1989,
@@ -1749,7 +2213,7 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 55,
+      "rank": 94,
       "sourceRank": 58,
       "name": "Even Leivestad Sverdrup",
       "birthYear": 1992,
@@ -1760,18 +2224,62 @@
       "sourceId": "kondis-menn"
     },
     {
-      "rank": 56,
-      "sourceRank": 59,
-      "name": "Sebastian Conrad Håkansson",
-      "birthYear": 1989,
+      "name": "Erlend Aano",
       "gender": "M",
-      "time": "2:32:44",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-menn"
+      "time": "2:32:36",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 95
     },
     {
-      "rank": 57,
+      "name": "Bjoernar Veie",
+      "gender": "M",
+      "time": "2:32:46",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 96
+    },
+    {
+      "name": "Eivind Vestbøstad",
+      "gender": "M",
+      "time": "2:32:46",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 96
+    },
+    {
+      "name": "Alexander Hofstad",
+      "gender": "M",
+      "time": "2:32:49",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 98
+    },
+    {
+      "name": "Sivert Moen",
+      "gender": "M",
+      "time": "2:32:56",
+      "date": "2026-12-06",
+      "eventName": "Valencia, ESP",
+      "birthYear": null,
+      "sourceId": "valencia-2026",
+      "timeSource": "Sportsidioten",
+      "rank": 99
+    },
+    {
+      "rank": 100,
       "sourceRank": 60,
       "name": "Vegard Ølstad Dalberg",
       "birthYear": 1992,
@@ -1779,486 +2287,6 @@
       "time": "2:32:58",
       "eventName": "Amsterdam, NED",
       "date": "2026-10-18",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 58,
-      "sourceRank": 61,
-      "name": "Daniel Olsen",
-      "birthYear": 1984,
-      "gender": "M",
-      "time": "2:33:09",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 59,
-      "sourceRank": 62,
-      "name": "Frode Tjelta",
-      "birthYear": 1975,
-      "gender": "M",
-      "time": "2:33:15",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 59,
-      "sourceRank": 62,
-      "name": "Trym Holm",
-      "birthYear": 2002,
-      "gender": "M",
-      "time": "2:33:15",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 61,
-      "sourceRank": 64,
-      "name": "Frederik Rye-Florentz",
-      "birthYear": 1981,
-      "gender": "M",
-      "time": "2:33:20",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 62,
-      "sourceRank": 67,
-      "name": "Jørgen Skevik",
-      "birthYear": 1994,
-      "gender": "M",
-      "time": "2:33:23",
-      "eventName": "Hamburg, GER",
-      "date": "2026-04-26",
-      "sourceId": "kondis-menn",
-      "athleteId": "jorgen-skevik",
-      "club": "Bratsberg",
-      "clubMatch": "exact-name-or-registered-alias"
-    },
-    {
-      "rank": 63,
-      "sourceRank": 68,
-      "name": "Einar Loeng Grilstad",
-      "birthYear": 2000,
-      "gender": "M",
-      "time": "2:33:29",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 64,
-      "sourceRank": 69,
-      "name": "Alfred Eliassen",
-      "birthYear": 1999,
-      "gender": "M",
-      "time": "2:33:35",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 65,
-      "sourceRank": 70,
-      "name": "Lauritz Dyrkolbotn",
-      "birthYear": 2008,
-      "gender": "M",
-      "time": "2:33:37",
-      "eventName": "Hamburg, GER",
-      "date": "2026-04-26",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 66,
-      "sourceRank": 71,
-      "name": "Christer Hult",
-      "birthYear": 1977,
-      "gender": "M",
-      "time": "2:33:50",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 67,
-      "sourceRank": 72,
-      "name": "Simon Tornes Steinsvik",
-      "birthYear": 1997,
-      "gender": "M",
-      "time": "2:33:56",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 68,
-      "sourceRank": 73,
-      "name": "Sondre Øvre-Helland",
-      "birthYear": 1995,
-      "gender": "M",
-      "time": "2:33:57",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 69,
-      "sourceRank": 74,
-      "name": "Kjetil Sandem",
-      "birthYear": 1985,
-      "gender": "M",
-      "time": "2:33:58",
-      "eventName": "Amsterdam, NED",
-      "date": "2026-10-18",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 70,
-      "sourceRank": 75,
-      "name": "Halvard Bech",
-      "birthYear": 1992,
-      "gender": "M",
-      "time": "2:34:01",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 71,
-      "sourceRank": 76,
-      "name": "Tage Morken Augustson",
-      "birthYear": 1989,
-      "gender": "M",
-      "time": "2:34:06",
-      "eventName": "Bergen",
-      "date": "2026-04-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 72,
-      "sourceRank": 77,
-      "name": "Martin Hefre",
-      "birthYear": 1988,
-      "gender": "M",
-      "time": "2:34:14",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 73,
-      "sourceRank": 78,
-      "name": "Olger Pedersen",
-      "birthYear": 1989,
-      "gender": "M",
-      "time": "2:34:16",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 74,
-      "sourceRank": 79,
-      "name": "Filip Meo",
-      "birthYear": 2002,
-      "gender": "M",
-      "time": "2:34:22",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 75,
-      "sourceRank": 80,
-      "name": "Gagandip Singh Ramana",
-      "birthYear": 1996,
-      "gender": "M",
-      "time": "2:34:23",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 75,
-      "sourceRank": 80,
-      "name": "Eirik Hagen",
-      "birthYear": 1983,
-      "gender": "M",
-      "time": "2:34:23",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 77,
-      "sourceRank": 82,
-      "name": "Morten Schei",
-      "birthYear": null,
-      "gender": "M",
-      "time": "2:34:27",
-      "eventName": "London, GBR",
-      "date": "2026-04-26",
-      "sourceId": "kondis-menn",
-      "athleteId": "morten-schei",
-      "club": "Bratsberg",
-      "clubMatch": "reviewed-name-and-matching-pb",
-      "sourceBirthYear": 2000
-    },
-    {
-      "rank": 77,
-      "sourceRank": 82,
-      "name": "Simen Valaamo",
-      "birthYear": 1991,
-      "gender": "M",
-      "time": "2:34:27",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 79,
-      "sourceRank": 84,
-      "name": "Erlend Nydal",
-      "birthYear": 1992,
-      "gender": "M",
-      "time": "2:34:28",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 80,
-      "sourceRank": 85,
-      "name": "Eirik Bergene Aabrekk",
-      "birthYear": 1998,
-      "gender": "M",
-      "time": "2:34:29",
-      "eventName": "Annecy, FRA",
-      "date": "2026-04-19",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 80,
-      "sourceRank": 85,
-      "name": "Ulrik Kragh Tollefsen",
-      "birthYear": 1992,
-      "gender": "M",
-      "time": "2:34:29",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 82,
-      "sourceRank": 87,
-      "name": "Aleksander Jæger",
-      "birthYear": 1996,
-      "gender": "M",
-      "time": "2:34:32",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 83,
-      "sourceRank": 88,
-      "name": "Erik Nævdal",
-      "birthYear": 1994,
-      "gender": "M",
-      "time": "2:34:39",
-      "eventName": "Frankfurt, GER",
-      "date": "2026-10-25",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 84,
-      "sourceRank": 89,
-      "name": "Bendik Schartum Thorbjørnsen",
-      "birthYear": 1998,
-      "gender": "M",
-      "time": "2:34:41",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 85,
-      "sourceRank": 90,
-      "name": "Cornelius Bencsik",
-      "birthYear": 1997,
-      "gender": "M",
-      "time": "2:34:44",
-      "eventName": "Barcelona, ESP",
-      "date": "2026-03-15",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 86,
-      "sourceRank": 91,
-      "name": "Sondre Samuel Nordhagen",
-      "birthYear": 1999,
-      "gender": "M",
-      "time": "2:34:45",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 86,
-      "sourceRank": 91,
-      "name": "Tobias Øgrim",
-      "birthYear": 1992,
-      "gender": "M",
-      "time": "2:34:45",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 88,
-      "sourceRank": 93,
-      "name": "Gaute Espevalen",
-      "birthYear": 1998,
-      "gender": "M",
-      "time": "2:34:46",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 89,
-      "sourceRank": 94,
-      "name": "Øystein Pettersen",
-      "birthYear": 1983,
-      "gender": "M",
-      "time": "2:34:49",
-      "eventName": "New York, USA",
-      "date": "2026-11-01",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 90,
-      "sourceRank": 95,
-      "name": "Simen Ekeberg",
-      "birthYear": 1997,
-      "gender": "M",
-      "time": "2:34:50",
-      "eventName": "Amsterdam, NED",
-      "date": "2026-10-18",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 91,
-      "sourceRank": 96,
-      "name": "Kristian Næss",
-      "birthYear": 1997,
-      "gender": "M",
-      "time": "2:35:01",
-      "eventName": "Hamburg, GER",
-      "date": "2026-04-26",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 92,
-      "sourceRank": 97,
-      "name": "Håvard Berland",
-      "birthYear": 1978,
-      "gender": "M",
-      "time": "2:35:02",
-      "eventName": "München, GER",
-      "date": "2026-10-11",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 93,
-      "sourceRank": 98,
-      "name": "Anders Haslie",
-      "birthYear": 1982,
-      "gender": "M",
-      "time": "2:35:04",
-      "eventName": "København, DEN",
-      "date": "2026-05-10",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 94,
-      "sourceRank": 99,
-      "name": "Kim-Roger Trøite",
-      "birthYear": 1996,
-      "gender": "M",
-      "time": "2:35:10",
-      "eventName": "Barcelona, ESP",
-      "date": "2026-03-15",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 94,
-      "sourceRank": 99,
-      "name": "Kim Are Bull Hansen",
-      "birthYear": 1982,
-      "gender": "M",
-      "time": "2:35:10",
-      "eventName": "Oslo",
-      "date": "2026-09-12",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 96,
-      "sourceRank": 101,
-      "name": "Sander Blikra",
-      "birthYear": 1998,
-      "gender": "M",
-      "time": "2:35:13",
-      "eventName": "Amsterdam, NED",
-      "date": "2026-10-18",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 96,
-      "sourceRank": 101,
-      "name": "Daniel Kjellgren",
-      "birthYear": 1995,
-      "gender": "M",
-      "time": "2:35:13",
-      "eventName": "Jessheim",
-      "date": "2026-11-08",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 98,
-      "sourceRank": 103,
-      "name": "Matias Finnestrand",
-      "birthYear": 1999,
-      "gender": "M",
-      "time": "2:35:17",
-      "eventName": "Berlin, GER",
-      "date": "2026-09-27",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 99,
-      "sourceRank": 104,
-      "name": "Tom Kenneth Ilagsmoen",
-      "birthYear": 1978,
-      "gender": "M",
-      "time": "2:35:19",
-      "eventName": "Amsterdam, NED",
-      "date": "2026-10-18",
-      "sourceId": "kondis-menn"
-    },
-    {
-      "rank": 100,
-      "sourceRank": 105,
-      "name": "Eirik Emil Andresen",
-      "birthYear": 1994,
-      "gender": "M",
-      "time": "2:35:31",
-      "eventName": "New York, USA",
-      "date": "2026-11-01",
       "sourceId": "kondis-menn"
     }
   ],

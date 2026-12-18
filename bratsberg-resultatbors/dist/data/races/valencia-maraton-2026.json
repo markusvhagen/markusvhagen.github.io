@@ -9,13 +9,14 @@
   ],
   "timeBasis": "unspecified",
   "source": {
-    "provider": "Manuell innmelding",
-    "type": "user-submitted-results",
+    "provider": "Bratsberg IL, Sportsidioten og Kondis",
+    "type": "combined-results",
     "reportedAt": "2026-12-06",
     "timeBasis": "unspecified",
     "completeness": "partial",
     "organizerUrl": "https://www.valenciaciudaddelrunning.com/en/marathon/regulations-valencia-marathon/",
-    "displayNote": "Foreløpige klubbresultater. Flere tider kommer."
+    "displayNote": "Klubbens innmeldte tider er supplert med Gustav Vasdals liste hos Sportsidioten og kontrollert mot Kondis. Én sluttid er kun bekreftet av klubben.",
+    "checkedAt": "2026-12-14"
   },
   "results": [
     {
@@ -24,14 +25,20 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:52:15",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "userReportedPersonalBest": false
+      "userReportedPersonalBest": false,
+      "netTime": "2:52:15",
+      "gunTime": "2:52:57",
+      "bib": "4604",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "thomas-kjetland",
@@ -39,14 +46,20 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:30:44",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "userReportedPersonalBest": true
+      "userReportedPersonalBest": true,
+      "netTime": "2:30:44",
+      "gunTime": "2:30:57",
+      "bib": "1061",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "stine-helena-bang-svendsen",
@@ -54,13 +67,19 @@
       "gender": "K",
       "distance": "Maraton",
       "time": "3:11:11",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
-      "reportedAt": "2026-12-06"
+      "reportedAt": "2026-12-06",
+      "netTime": "3:11:11",
+      "gunTime": "3:11:14",
+      "bib": "10679",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "alf-bjornar-bertnum",
@@ -68,14 +87,20 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:33:57",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "userReportedPersonalBest": true
+      "userReportedPersonalBest": true,
+      "netTime": "2:33:57",
+      "gunTime": "2:34:03",
+      "bib": "2964",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "espen-roistad",
@@ -83,13 +108,19 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:34:03",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
-      "reportedAt": "2026-12-06"
+      "reportedAt": "2026-12-06",
+      "netTime": "2:34:03",
+      "gunTime": "2:34:14",
+      "bib": "1232",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "ola-rossvoll",
@@ -97,13 +128,19 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:30:09",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
-      "reportedAt": "2026-12-06"
+      "reportedAt": "2026-12-06",
+      "netTime": "2:30:09",
+      "gunTime": "2:30:15",
+      "bib": "2093",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "knut-odegaard",
@@ -125,14 +162,20 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:52:38",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "userReportedPersonalBest": true
+      "userReportedPersonalBest": true,
+      "netTime": "2:52:38",
+      "gunTime": "2:53:25",
+      "bib": "8235",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "nikolai-aarre-maehlum",
@@ -140,13 +183,19 @@
       "gender": "M",
       "distance": "Maraton",
       "time": "2:30:09",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
-      "reportedAt": "2026-12-06"
+      "reportedAt": "2026-12-06",
+      "netTime": "2:30:09",
+      "gunTime": "2:30:14",
+      "bib": "2091",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "tor-magne-volden",
@@ -169,14 +218,20 @@
       "gender": "K",
       "distance": "Maraton",
       "time": "3:34:06",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "personalBestNote": "Brukeren oppga at PB-status er ukjent; ingen referanse eller CSV finnes."
+      "personalBestNote": "Brukeren oppga at PB-status er ukjent; ingen referanse eller CSV finnes.",
+      "netTime": "3:34:06",
+      "gunTime": "3:35:56",
+      "bib": "1789",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "julie-selboe",
@@ -184,14 +239,20 @@
       "gender": "K",
       "distance": "Maraton",
       "time": "4:13:38",
-      "timeBasis": "unspecified",
+      "timeBasis": "net",
       "status": "finished",
       "position": null,
       "positionGender": null,
       "positionGenderVerified": false,
       "sourceType": "user-submitted",
       "reportedAt": "2026-12-06",
-      "userReportedPersonalBest": true
+      "userReportedPersonalBest": true,
+      "netTime": "4:13:38",
+      "gunTime": "4:16:27",
+      "bib": "29168",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     },
     {
       "athleteId": "morten-schei",
@@ -210,9 +271,28 @@
       "sourceType": "published-race-results",
       "sourceProvider": "Kondis",
       "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
-      "checkedAt": "2026-12-10",
+      "checkedAt": "2026-12-14",
       "userReportedPersonalBest": true,
       "personalBestNote": "Brukeren bekreftet ny PB rundt 2:29; nøyaktig nettotid kontrollert mot Kondis. Eksisterende CSV-referanse er 2:34:27."
+    },
+    {
+      "athleteId": "henrik-nordahl",
+      "sourceName": "Henrik Nordahl",
+      "gender": "M",
+      "distance": "Maraton",
+      "time": "3:11:10",
+      "status": "finished",
+      "position": null,
+      "positionGender": null,
+      "positionGenderVerified": false,
+      "sourceType": "published-race-results",
+      "netTime": "3:11:10",
+      "gunTime": "3:41:05",
+      "timeBasis": "net",
+      "bib": "2394",
+      "sourceProvider": "Kondis",
+      "sourceUrl": "https://www.kondis.no/idrett/her-er-alle-de-norske-loperne-i-valencia-marathon/1601295",
+      "checkedAt": "2026-12-14"
     }
   ],
   "pendingResults": [
@@ -248,5 +328,6 @@
         "checkedAt": "2026-12-10"
       }
     }
-  ]
+  ],
+  "sourceUrl": "https://www.sportsidioten.no/lop/nordmenn-i-valencia-marathon-2026/"
 }

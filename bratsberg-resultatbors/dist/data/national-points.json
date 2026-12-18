@@ -1,8 +1,8 @@
 {
   "year": 2026,
-  "checkedAt": "2026-11-12",
+  "checkedAt": "2026-12-15",
   "rankingMetric": "wa",
-  "note": "Beste beregnede WA-poeng per kjønn og distanse fra de kontrollerte Kondis-listene. Listene kan mangle resultater. Dette er ingen offisiell rekordliste.",
+  "note": "Beste beregnede WA-poeng i utvalget fra Kondis og kontrollerte løpsresultater. Kildene kan mangle tider.",
   "method": {
     "calculator": "World Athletics Scoring Tables 2025 revised edition, local exact table lookup",
     "comparison": "Highest WA score within each gender and road distance; the fastest listed performance is selected.",
@@ -15,8 +15,7 @@
     ],
     "limitations": [
       "Published lists have different update dates and may omit unreported performances.",
-      "Selection is a documented source snapshot, not an official or exhaustive national WA leaderboard.",
-      "The Málaga result was already checked in the club archive on 2026-11-09; the other selections were checked against the published open lists on 2026-11-12."
+      "Selection is a documented source snapshot, not an official or exhaustive national WA leaderboard."
     ]
   },
   "entries": [
@@ -55,21 +54,19 @@
       }
     },
     {
-      "name": "Therese Johaug",
+      "name": "Hanne Mjøen Maridal",
       "gender": "K",
-      "birthYear": 1988,
       "distance": "Halvmaraton",
-      "time": "1:08:43",
-      "date": "2026-09-20",
-      "eventName": "WRRC Copenhagen (DEN)",
-      "sourceUrl": "https://www.kondis.no/statistikk/de-beste-2026-halvmaraton-kvinner/1547244",
-      "sourceUpdatedAt": "2026-11-02",
+      "time": "1:07:46",
+      "eventName": "Sevilla, ESP",
+      "date": "2026-12-13",
       "verified": true,
-      "verification": {
-        "selection": "First-ranked Norwegian road performance in the published open list; no foreign-citizenship, indoor, track or split marker.",
-        "birthYearSource": "https://www.kondis.no/statistikk/de-beste-2026-halvmaraton-kvinner/1547244",
-        "checkedAt": "2026-11-12"
-      }
+      "sourceUrl": "https://www.sportsidioten.no/lop/sevilla-halvmarathon-2026/",
+      "sourceUrls": [
+        "https://www.sportsidioten.no/lop/sevilla-halvmarathon-2026/",
+        "https://www.friidrett.no/nyheter/2026/desember-2026/"
+      ],
+      "birthYear": 1996
     },
     {
       "name": "Sofie Karoline Haugen",
@@ -136,21 +133,19 @@
       }
     },
     {
-      "name": "Sondre Nordstad Moen",
+      "name": "Abdullahi Dahir Rabi",
       "gender": "M",
-      "birthYear": 1991,
       "distance": "Halvmaraton",
-      "time": "1:00:46",
-      "date": "2026-02-01",
-      "eventName": "Kagawa Marugame (JAP)",
-      "sourceUrl": "https://www.kondis.no/statistikk/de-beste-2026-halvmaraton-menn/1547238",
-      "sourceUpdatedAt": "2026-11-02",
+      "time": "1:00:34",
+      "eventName": "Sevilla, ESP",
+      "date": "2026-12-13",
       "verified": true,
-      "verification": {
-        "selection": "First-ranked Norwegian road performance in the published open list; no foreign-citizenship, indoor, track or split marker.",
-        "birthYearSource": "https://www.kondis.no/statistikk/de-beste-2026-halvmaraton-menn/1547238",
-        "checkedAt": "2026-11-12"
-      }
+      "sourceUrl": "https://www.sportsidioten.no/lop/sevilla-halvmarathon-2026/",
+      "sourceUrls": [
+        "https://www.sportsidioten.no/lop/sevilla-halvmarathon-2026/",
+        "https://www.friidrett.no/nyheter/2026/desember-2026/"
+      ],
+      "birthYear": 2003
     },
     {
       "name": "Awet Nftalem Kibrab",

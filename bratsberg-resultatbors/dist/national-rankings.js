@@ -1,3 +1,4 @@
+import {checkNationalResults,nationalReview,checkRaceFile} from './national-check.js?v=f902f9d2';
 import {esc,getJSON} from './data.js';
 import {selectMarathonEntries} from './marathon-top.js';
 
@@ -17,6 +18,9 @@ const nrFormatDate = (date,long=false) => {
   return nrDays.format(new Date(date+'T12:00:00Z'))+(long?' '+date.slice(0,4):'');
 };
 const nrDistance = l => l.discipline.replace('10000 m','10 000 m')+(l.series==='indoor'?' inne':'');
+const nrMixed = l => l.provider==='Kondis' && l.discipline==='3 km';
+const nrCombined = l => Boolean(l.raceSources?.length || l.method==='history');
+const nrProvider = l => nrCombined(l) ? 'Bratsberg' : l.provider;
 const nrKey = l => [l.series,l.discipline].join('|');
 const nrHref = id => '#norgesstatistikken/'+encodeURIComponent(id);
 const nrValid = l => l && /^[a-z0-9-]+$/.test(l.id) && Object.hasOwn(nrScopes,l.scope) &&
@@ -79,21 +83,22 @@ export function cumulativeYouthLists(source,season){
 /** Bridge the already reviewed Norwegian road-marathon selection into the common format. */
 export function nationalLists(snapshot,marathon){
   if(snapshot?.schemaVersion!==1 || !Number.isInteger(snapshot.season) || !Array.isArray(snapshot.lists))return [];
-  const lists=snapshot.lists.filter(l=>nrValid(l)&&l.scope!=='youth');
+  const lists=snapshot.lists.filter(l=>nrValid(l)&&l.scope!=='youth'&&!(l.scope==='all'&&l.discipline==='2000 m'));
   if(Array.isArray(snapshot.youth)){
     for(const source of snapshot.youth)lists.push(...cumulativeYouthLists(source,snapshot.season));
   }
   for(const source of marathon?.sources||[]){
     if(marathon.year!==snapshot.season || lists.some(l=>l.scope==='open'&&l.discipline==='Maraton'&&l.gender===source.gender))continue;
     const rows=selectMarathonEntries(marathon,{gender:source.gender}).map(r=>({
-      rank:r.rank,sourceRank:r.sourceRank,name:r.name,bratsberg:r.club==='Bratsberg',
+      rank:r.rank,sourceRank:r.sourceRank,sourceId:r.sourceId,name:r.name,bratsberg:r.club==='Bratsberg',
       athleteId:r.athleteId,time:r.time,event:r.eventName,date:r.date,birthYear:r.birthYear
     }));
     if(rows.length)lists.push({
       id:'maraton-'+source.gender.toLowerCase(),season:marathon.year,scope:'open',gender:source.gender,
       group:'Åpen',age:'Åpen',series:'km',discipline:'Maraton',provider:'Kondis',sourceUrl:source.url,
-      updatedAt:source.updatedAt,method:'national',listSize:rows.length,rows,
-      note:source.includesValencia===false?'Valencia er foreløpig ikke med.':''
+      updatedAt:source.updatedAt,method:'national',listSize:source.rowCount||rows.length,rows,
+      raceSources:source.supplement?[source.supplement]:[],
+      note:!source.supplement&&source.includesValencia===false?'Valencia er foreløpig ikke med.':''
     });
   }
   return lists;
@@ -121,7 +126,7 @@ function nrSource(l,label=l.provider){
 function nrCredits(){
   return `<aside class="nr-credits" aria-label="Kilder og takk">
     <p>En stor takk til <a href="https://www.kondis.no/statistikk" target="_blank" rel="noopener noreferrer">Kondis</a> for årslistene fra 3 km til maraton. Disse listene tilhører i sin helhet Kondis.</p>
-    <p>Vi bruker også statistikk fra <a href="https://www.friidrett.no/resultater-og-statistikk/" target="_blank" rel="noopener noreferrer">Norges Friidrettsforbund</a> og <a href="https://worldathletics.org/records/" target="_blank" rel="noopener noreferrer">World Athletics</a>. Enkelte steder supplerer vi med resultater fra <a href="#resultater">Bratsbergs løpsarkiv</a>.</p>
+    <p>Vi bruker også statistikk fra <a href="https://www.friidrett.no/resultater-og-statistikk/" target="_blank" rel="noopener noreferrer">Norges Friidrettsforbund</a> og <a href="https://worldathletics.org/records/" target="_blank" rel="noopener noreferrer">World Athletics</a>. Vi supplerer med resultater fra Sportsidioten og <a href="#resultater">Bratsbergs løpsarkiv</a>.</p>
   </aside>`;
 }
 
@@ -141,7 +146,7 @@ function nrSupplementDialog(extra){
   return `<dialog class="nr-about nr-supplement" aria-labelledby="nr-extra-title">
     <form method="dialog"><button type="submit" aria-label="Lukk" autofocus>${nrIcon('close')}</button></form>
     <h3 id="nr-extra-title">Fra Bratsbergs løpsarkiv</h3>
-    <p>Disse løpene fant sted etter at årslisten ble oppdatert. Vi viser tidene uten å beregne nye plasseringer.</p>
+    <p>Her ser du alle registrerte klubbtider i løpet. Årslisten viser bare den beste tiden per løper innenfor topp 100.</p>
     ${extra.map(race=>`<h4>${esc(race.name)} · ${esc(nrFormatDate(race.date,true))}</h4>
       <ul>${race.finishers.map(r=>`<li><span>${esc(r.name)}</span><strong>${esc(r.time)}</strong></li>`).join('')}</ul>
       <a href="#lop/${encodeURIComponent(race.id)}">Åpne løpet i arkivet →</a>`).join('')}
@@ -154,8 +159,21 @@ function nrMeta(l,asOf,extra){
         ? nrSource(l,'Kondis’ aldersstatistikk')
         : '<button type="button" data-nr-info aria-haspopup="dialog">NFIFs aldersstatistikk</button>')]
     : ['Basert på '+nrSource(l)];
-  if(l.updatedAt)parts.push(nrFormatDate(l.updatedAt,true));
-  else if(asOf)parts.push('Hentet '+nrFormatDate(asOf,true));
+  if(l.method==='history'){
+    parts[0]='Beregnet av Bratsberg · <button type="button" data-nr-info aria-haspopup="dialog">Se kilder og forbehold</button>';
+    parts.push('Kontrollert '+nrFormatDate(l.checkedAt,true));
+  }else if(l.updatedAt)parts.push(nrFormatDate(l.updatedAt,true));
+  else if(l.checkedAt||asOf)parts.push('Hentet '+nrFormatDate(l.checkedAt||asOf,true));
+  if(l.raceSources?.length){
+    parts[0]='Beregnet av Bratsberg fra '+nrSource(l);
+    for(const race of l.raceSources){
+      const label=race.eventName.split(',')[0]+' '+nrFormatDate(race.date)+' hos '+race.name;
+      parts.push(nrSource({sourceUrl:race.url},label));
+    }
+  }
+  if(nrMixed(l))parts.push('Gateløp, baneløp og innendørsløp');
+  if(l.scope==='open'&&l.provider==='Kondis'&&l.listSize)parts.push(l.listSize.toLocaleString('nb-NO')+' i grunnlisten');
+  if(l.scope==='open'&&l.provider==='NFIF'&&l.series==='track')parts.push('Utendørs');
   if(l.period)parts.push('Sesong '+esc(l.period));
   if(l.scope==='youth')parts.push(esc(l.age));
   if(l.scope==='open')parts.push('Alle aldre');
@@ -166,11 +184,13 @@ function nrMeta(l,asOf,extra){
 }
 function nrExplanation(l){
   const note=[];
-  if(l.method==='national')note.push('Topp 100 norske løpere på gate. Utøvere merket med stjerne hos Kondis er utelatt. Plassene er beregnet på nytt etter tid.');
+  if(l.method==='history')note.push('Beregnede plasseringer fra de tilgjengelige kildene. Årstall alene betyr at vi mangler full dato. Oversikten kan ha hull.');
+  else if(l.method==='national')note.push('Topp 100 norske løpere på gate. Utøvere merket med stjerne hos Kondis er utelatt. Plassene er beregnet på nytt etter tid.');
   else if(l.provider==='Kondis'){
     note.push('Kondis fører enkelte bane- og inneløp i kilometerlistene. Merkingen følger originalen.');
     if(l.rows.some(r=>r.mark==='*'))note.push('Stjerne markerer utenlandsk statsborgerskap i kilden. Disse løperne er med i kildens rangering.');
   }
+  if(l.raceSources?.length)note.push('Vi har supplert årslisten med publiserte løpsresultater. Bare beste tid per løper teller. Like tider deler plass.');
   if(l.scope==='youth')note.push('Hver løper teller én gang med sin beste publiserte tid. Like tider deler plass. Kildenes tidsgrenser kan variere mellom årskull.');
   if(l.method==='time')note.push('Plasseringen er én pluss antall raskere løpere i hovedlisten. Like tider deler plass.');
   if(l.provider==='World Athletics')note.push('Listen viser beste oppføring per norsk utøver i utvalget hos World Athletics. Det kan mangle tider som finnes hos Kondis.');
@@ -186,6 +206,7 @@ export function nationalSelection(lists,season,route){
   const match=/^klubb-(open|youth|all)-(\d{1,4})-(alle|U16|U18|U20|U23)$/.exec(route||'');
   const overview=!!match;
   // Links to the former one-year track tables now lead to the corresponding U class.
+  if(/^alle-tider-2000m-[km]$/.test(route||''))return nationalSelection(lists,season,'klubb-all-0-alle');
   const listId=String(route||'').replace(/^(\d{4}-u(?:16|18))-(?:14|15|16|17)-(?=\d+m-[km]$)/,'$1-');
   const current=lists.find(l=>l.id===listId) ||
     lists.find(l=>l.scope==='open'&&l.discipline==='Maraton'&&l.gender==='K') || lists[0];
@@ -230,22 +251,39 @@ function nrYouthSources(l){
     <p>Vi har brukt disse aldersklassene hos ${origin}.${l.provider==='Kondis'?' Tidsgrensene varierer, så det kan mangle resultater.':''}</p>
     <ul class="nr-limits">${items.join('')}</ul>`;
 }
+function nrDetails(l){
+  if(!l)return '';
+  if(l.method==='history'){
+    const long=l.discipline.endsWith('maraton')||l.discipline==='Maraton';
+    const links=Object.entries(l.sourceLinks).map(([provider,sourceUrl])=>
+      nrSource({sourceUrl},provider==='WA'?'World Athletics':provider.startsWith('sevilla-')?'Sevilla':provider.startsWith('valencia-')?'Valencia':/^\d{4}$/.test(provider)?'Kondis '+provider:provider));
+    return `<h4>${esc(nrDistance(l))} gjennom tidene</h4>
+      <p>Bratsberg har samlet de beste tidene vi finner per løper. Vi bruker ${long?'NFIFs historiske hovedliste til og med 2013':'Kondis’ historiske oversikt'}, årslister fra Kondis og World Athletics. Vi tar også med kontrollerte løpsresultater. Vi viser delte plasser ved lik tid.</p>
+      <p>Dette er vår beregning. Kildene dekker ulike år, og det kan mangle løp eller være brukt ulike navn og tidsgrunnlag.${long?' Enkelte årslister fra 2015 og 2017 mangler.':''}</p>
+      <p class="nr-sources">${links.join(' · ')}</p>`;
+  }
+  if(l.raceSources?.length)return '<h4>Slik har vi supplert årslisten</h4>'+l.raceSources.map(s=>
+    `<p>${esc(s.eventName.split(',')[0])} · ${esc(nrFormatDate(s.date,true))}. Vi har brukt ${s.author?esc(s.author)+'s resultatliste hos ':''}${nrSource({sourceUrl:s.url},s.name)}${s.verificationUrl?' og kontrollert mot '+nrSource({sourceUrl:s.verificationUrl},l.discipline==='Maraton'?'Kondis':'NFIF'):''}. Vi rangerer etter beste tid per løper. Originalen hos Kondis kan ha andre plasseringer.</p>`).join('');
+  if(nrMixed(l))return '<h4>3 km og 3000 m</h4><p>Kondis inkluderer også mosjonsløp på bane og innendørs. Vi skriver ut merkingen ved løpsnavnet. På 3000 m følger vi NFIFs egen baneliste.</p>';
+  return '';
+}
+
 function nrAbout(snapshot,current){
   return `<dialog class="nr-about" aria-labelledby="nr-about-title">
     <form method="dialog"><button type="submit" aria-label="Lukk" autofocus>${nrIcon('close')}</button></form>
     <h3 id="nr-about-title">Om statistikken</h3>
-    <p>Datagrunnlaget er fra ${esc(nrFormatDate(snapshot.asOf,true))}. Hver kilde har sin egen oppdateringsdato.</p>
-    ${nrYouthSources(current)}
+    <p>Oversikten ble oppdatert ${esc(nrFormatDate(snapshot.builtAt||snapshot.asOf,true))}. Hver kilde har sin egen oppdateringsdato.</p>
+    ${nrDetails(current)}${nrYouthSources(current)}
     <h4>Hvordan beregner vi ungdomslistene?</h4>
     <p>Alderen er den løperen fyller i løpsåret. En 16-åring teller i U18, U20 og U23. Åpen klasse omfatter alle aldre og følger kildens egen liste. På bane bruker vi seniorlistene til NFIF.</p>
     <p>Bratsberg beregner plassene på nytt fra de publiserte tidene. Vi bruker beste tid per løper i hver øvelse. Like tider deler plass. Når årskullet er usikkert, viser vi aldersspennet fra kilden og teller bare løperen der hele aldersgruppen er under grensen.</p>
     <h4>Hvem står bak listene?</h4>
     <p>Kondis har utarbeidet og eier årslistene for kilometerdistansene, inkludert <a href="https://www.kondis.no/ungdom" target="_blank" rel="noopener noreferrer">ungdomslistene</a>. Vi er takknemlige for det omfattende arbeidet redaksjonen gjør for norsk løping.</p>
-    <p>Banestatistikken kommer fra Norges Friidrettsforbund (NFIF). Under «Alle tider» bruker vi også World Athletics for gateløp. Våre egne tillegg fra løpsarkivet vises separat og endrer ingen plasseringer.</p>
+    <p>Banestatistikken kommer fra Norges Friidrettsforbund (NFIF). Under «Alle tider» kombinerer vi historiske lister, World Athletics og nyere løpsresultater. På halvmaraton og maraton bruker vi også Sportsidioten. Klubbarkivet alene gir ingen norgesplassering.</p>
     <h4>Hva betyr rødt?</h4>
     <p>På banelistene viser vi hvem som løp for Bratsberg IL. Kondis og World Athletics oppgir ikke alltid klubb. Der markerer vi løpere vi har identifisert i klubbregisteret. De kan ha representert en annen klubb da tiden ble satt.</p>
     <h4>Hvilke lister vises?</h4>
-    <p>Vi viser inntil de 100 første plassene i hver liste, med delte plasser. På bane og i ungdomsklassene viser vi også Bratsbergs plasseringer lenger ned. Hver plass gjelder den valgte kilden og klassen. Samme prestasjon kan stå i flere lister.</p>
+    <p>Vi viser de 100 første plassene med alle som deler siste plass. Har kilden færre, vises hele listen. Under «Kun Bratsberg» og i klubboversikten kan du også finne plasseringer lenger ned på bane og i ungdomsklassene. Hver plass gjelder den valgte kilden og klassen. Samme prestasjon kan stå i flere lister.</p>
     <p>For tidligere år viser vi et utvalg ungdomslister med treff i klubben. Kildene kan ha forskjellige tidsgrenser for hver aldersklasse.</p>
     <h4>Hvorfor kan tidene avvike?</h4>
     <p>Landslistene kan bruke en annen offisiell tid enn arrangørens nettotid. Vi beholder tiden som hører til plasseringen. Listene endrer verken personlige rekorder eller klubbrekorder.</p>
@@ -355,14 +393,14 @@ export function renderNationalTable(rows,current,filtered=false){
     const club=nrClub(r),l=r.list||current;
     const extra=!overview&&!filtered&&last<=100&&r.rank>100&&l.listSize>100&&r.rank>last+1;
     last=r.rank;
-    const event=r.event||'–';
+    const event=(r.event||'–').replace(/\(b\)/g,'(bane)').replace(/\(i\)/g,'(innendørs)');
     const name=esc(r.name)+(r.mark==='*'?'<sup>*</sup>':'');
-    const date=nrFormatDate(r.date,longDate)||String(l.season||'–');
+    const date=nrFormatDate(r.date,longDate)||String(r.year||l.season||'–');
     const link=nrHref(l.id)+'/'+r.rank;
     const label=nrDistance(l)+' · '+nrClass(l);
     const age=youth?(r.age??r.sourceAge):null;
-    const detail=overview?label:(age?age+' år · ':'')+event+(r.date?' · '+date:'');
-    const button=overview?`<a class="nr-target" href="${link}" aria-label="Vis ${esc(label)} i ${esc(l.provider)} for ${esc(r.name)}">${esc(l.provider)} ${nrIcon('arrow')}</a>`:'';
+    const detail=overview?label:(age?age+' år · ':'')+event+(r.date||r.year?' · '+date:'');
+    const button=overview?`<a class="nr-target" href="${link}" aria-label="Vis ${esc(label)} i ${esc(nrProvider(l))} for ${esc(r.name)}">${esc(nrProvider(l))} ${nrIcon('arrow')}</a>`:'';
     const ariaRank=r.sourceRank&&r.sourceRank!==r.rank?` title="Plass ${esc(r.sourceRank)} på Kondis’ ufiltrerte liste"`:'';
     // Only three columns are always visible. A colspan over hidden columns
     // would create phantom columns and squeeze the mobile table.
@@ -387,17 +425,38 @@ export function renderNationalTable(rows,current,filtered=false){
 export function mountNationalRankings(root,data){
   if(!root)return {render(){},close(){}};
   let snapshot,lists,v,pending,requested='',targetRank=0,query='',onlyClub=false,overviewSex='';
+  const localView=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  let review,draft;
+  function prepareLists(){
+    if(!pending)pending=(async()=>{
+      snapshot=typeof data.nationalRankings==='string'?await getJSON(data.nationalRankings):data.nationalRankings;
+      lists=nationalLists(snapshot,data.marathonTop);
+      if(!lists.length)throw new Error('Ingen statistikk tilgjengelig');
+      if(localView){
+        try{review=nationalReview(checkNationalResults(lists,data));}
+        catch(error){console.error('Resultatsjekken kunne ikke fullføres.',error);}
+      }
+    })();
+    return pending;
+  }
+  // Run once in the background on the editor's Mac. Public visitors still load the lists on demand.
+  if(localView){
+    const preload=()=>prepareLists().catch(()=>{pending=null;});
+    if(typeof requestIdleCallback==='function')requestIdleCallback(preload,{timeout:1600});
+    else setTimeout(preload,0);
+  }
   function drawRows(){
     const {overview,current}=v;
-    const entries=overview?nrOverview(v,overviewSex):current.rows;
+    const full=overview?nrOverview(v,overviewSex):current.rows;
+    const entries=overview||onlyClub||query.trim()||targetRank>100?full:full.filter(r=>r.rank<=100);
     const selected=filterNationalRows(entries,{query,onlyClub:!overview&&onlyClub});
-    const club=entries.filter(nrClub),top=club.filter(r=>r.rank<=10).length;
+    const club=full.filter(nrClub),top=club.filter(r=>r.rank<=10).length;
     const people=new Set(club.map(r=>r.athleteId||r.name)).size;
     const combined=overview&&v.scope==='youth'&&!v.group;
     const results=combined?new Set(club.map(r=>[r.athleteId||r.name,r.list.gender,nrKey(r.list)].join('|'))).size:0;
     const count=overview?`${club.length} plassering${club.length===1?'':'er'}`:`${club.length} fra Bratsberg`;
     const status=query.trim()||(!overview&&onlyClub)?`${selected.length} av ${entries.length}`:
-      (overview?`${people} løper${people===1?'':'e'}`:entries.length<100?`${entries.length} på listen`:entries.at(-1).rank>100?'Topp 100 + klubb':'Topp 100');
+      (overview?`${people} løper${people===1?'':'e'}`:entries.length<100?`Alle ${entries.length} i kilden`:entries.at(-1).rank>100?'Topp 100 + klubb':'Topp 100');
     root.querySelector('#nr-stats').innerHTML=`<span><i></i><strong>${count}</strong>${combined?`<span> · ${results} resultat${results===1?'':'er'}</span>`:top?`<span> · ${top} på topp 10</span>`:''}</span><span>${status}</span>`;
     const table=root.querySelector('#nr-list');
     if(!selected.length){
@@ -409,6 +468,10 @@ export function mountNationalRankings(root,data){
     }
   }
   function draw(){
+    if(localView&&requested==='kontroll'){
+      root.innerHTML=review?(draft||review).html():'<p class="nr-empty">Resultatsjekken kunne ikke fullføres. Last inn siden på nytt.</p>';
+      return;
+    }
     const prev=document.activeElement;
     const focusRef=prev&&root.contains(prev)?prev.getAttribute('href'):null;
     const picker=prev?.dataset.nrPicker;
@@ -423,11 +486,11 @@ export function mountNationalRankings(root,data){
     root.innerHTML=`<header class="nr-header"><div><div class="nr-kicker"><i aria-hidden="true"></i>Bratsberg Friidrett</div>
       <h2 id="national-title">Bratsberg i <span>norgesstatistikken<b>.</b></span></h2></div>
       <button class="nr-info" type="button" data-nr-info aria-label="Om statistikken" aria-haspopup="dialog">${nrIcon('info')}<span>Om statistikken</span></button></header>
-      ${nrCredits()}${nrNav(lists,snapshot,v)}
+      ${nrCredits()}${localView?'<a class="nc-open" href="#norgesstatistikken/kontroll">Resultatsjekk '+(review?'<b>'+review.count()+'</b>':'(feil)')+' →</a>':''}${nrNav(lists,snapshot,v)}
       <div class="nr-layout">${nrMenu(v)}<section class="nr-sheet" aria-labelledby="nr-name">
         ${nrToolbar(v,overviewSex,onlyClub,snapshot.asOf,extra)}
         <div id="nr-list"></div>
-        <footer class="nr-foot">${v.overview?'':v.scope==='youth'?'<button type="button" data-nr-info aria-haspopup="dialog">Se alderslistene</button>':nrSource(v.current)}<p>${esc(note)}</p></footer>
+        <footer class="nr-foot">${v.overview?'':v.scope==='youth'?'<button type="button" data-nr-info aria-haspopup="dialog">Se alderslistene</button>':nrCombined(v.current)?'<button type="button" data-nr-info aria-haspopup="dialog">Se kilder</button>':nrSource(v.current)}<p>${esc(note)}</p></footer>
       </section></div>${nrAbout(snapshot,v.current)}${nrSupplementDialog(extra)}`;
     root.querySelector('input[type="search"]').value=query;
     drawRows();
@@ -447,6 +510,16 @@ export function mountNationalRankings(root,data){
     }
   }
   root.addEventListener('click',e=>{
+    if(e.target.closest('[data-nc-restore]')){draft=null;draw();return;}
+    const filter=e.target.closest('[data-nc-filter]'),decision=e.target.closest('[data-nc-done]');
+    if(review&&(filter||decision)){
+      if(filter)(draft||review).select(filter.dataset.ncFilter);
+      else review.toggle(Number(decision.dataset.ncDone));
+      draw();
+      const active=root.querySelector('[data-nc-filter][aria-pressed=true]');
+      active?.focus({preventScroll:true});
+      return;
+    }
     if(e.target.closest('[data-nr-info]'))root.querySelector('.nr-about').showModal();
     if(e.target.closest('[data-nr-extra]'))root.querySelector('.nr-supplement').showModal();
     if(e.target.closest('.nr-supplement a'))root.querySelector('.nr-supplement').close();
@@ -458,6 +531,7 @@ export function mountNationalRankings(root,data){
       drawRows();
     }
     if(e.target.closest('[data-nr-clear]')){
+      targetRank=0;
       query='';
       const input=root.querySelector('input[type="search"]');
       input.value='';
@@ -466,23 +540,36 @@ export function mountNationalRankings(root,data){
     }
   });
   root.addEventListener('input',e=>{
-    if(e.target.type==='search'){query=e.target.value;drawRows();}
+    if(e.target.type==='search'){targetRank=0;query=e.target.value;drawRows();}
   });
-  root.addEventListener('change',e=>{
+  root.addEventListener('change',async e=>{
+    if(review&&e.target.matches('[data-nc-upload]')){
+      const input=e.target,file=input.files[0];
+      if(!file)return;
+      try{
+        input.disabled=true;
+        const text=await file.text();
+        if(!root.contains(input))return;
+        draft=nationalReview(checkRaceFile(lists,data,JSON.parse(text)));
+        draw();
+      }catch(error){
+        const message=root.querySelector('[data-nc-error]');
+        if(message)message.textContent=error instanceof SyntaxError?'Filen inneholder ugyldig JSON. Prøv en annen fil.':error.message;
+        input.value='';input.disabled=false;
+      }
+      return;
+    }
     if(e.target.dataset.nrPicker)location.hash=nrHref(e.target.value);
-    if(e.target.type==='checkbox'){onlyClub=e.target.checked;drawRows();}
+    if(e.target.type==='checkbox'){targetRank=0;onlyClub=e.target.checked;drawRows();}
   });
   async function render(id='',rank){
     requested=id||'';
     targetRank=Number.isInteger(Number(rank))&&Number(rank)>0?Number(rank):0;
     if(lists?.length){draw();return;}
-    if(pending)return;
+
     root.innerHTML='<p class="loading" role="status">Henter norgesstatistikken …</p>';
     try{
-      pending=typeof data.nationalRankings==='string'?getJSON(data.nationalRankings):Promise.resolve(data.nationalRankings);
-      snapshot=await pending;
-      lists=nationalLists(snapshot,data.marathonTop);
-      if(!lists.length)throw new Error('Ingen statistikk tilgjengelig');
+      await prepareLists();
       draw();
     }catch(error){
       lists=null;pending=null;
